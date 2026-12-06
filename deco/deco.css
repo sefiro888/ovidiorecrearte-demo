@@ -1,0 +1,42 @@
+/* Marcas decorativas con vida · Ovidio RecreArte (se usa en las dos versiones: neón y 3D) */
+.dc-host{isolation:isolate}
+.dc{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:visible}
+.dc-i{position:absolute;width:calc(var(--w) * var(--k,1));transform:translate3d(0,var(--py,0px),0);will-change:transform;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dc-p{opacity:0;transform:scale(.15) rotate(-24deg);transform-origin:50% 90%}
+.dc-i.on .dc-p{animation:dc-pop 1.05s var(--muelle,cubic-bezier(.34,1.56,.64,1)) var(--dl,0s) both}
+.dc-i.hit .dc-p{animation:dc-jump .8s var(--muelle,cubic-bezier(.34,1.56,.64,1)) both}
+.dc-a{width:100%;height:auto;display:block;transform-origin:50% 85%;user-select:none;-webkit-user-drag:none}
+.dc-i.on .dc-a{animation:var(--an,dc-float) var(--dur,7s) ease-in-out calc(var(--dl,0s) + 1s) infinite}
+.dc-3d .dc-a{filter:drop-shadow(0 20px 18px rgba(22,14,28,.30)) drop-shadow(0 4px 5px rgba(22,14,28,.18))}
+.dc-neon .dc-a{filter:drop-shadow(0 0 16px rgba(190,100,255,.55)) drop-shadow(0 0 4px rgba(255,190,90,.45))}
+.dc-neon .sec-noche .dc-a,.dc-neon .hs .dc-a,.dc-neon .hero-cine .dc-a{filter:drop-shadow(0 0 22px rgba(200,110,255,.7)) drop-shadow(0 0 6px rgba(255,200,110,.5))}
+.dc-3d .sec-noche .dc-a,.dc-3d .hs .dc-a,.dc-3d .hero-cine .dc-a{filter:drop-shadow(0 18px 24px rgba(0,0,0,.55))}
+
+@keyframes dc-pop{0%{opacity:0;transform:scale(.15) rotate(-24deg)}55%{opacity:1}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes dc-jump{0%{opacity:1;transform:none}30%{transform:translateY(-26px) scale(1.14) rotate(-9deg)}60%{transform:translateY(0) scale(.94,1.05) rotate(6deg)}100%{opacity:1;transform:none}}
+@keyframes dc-float{0%,100%{transform:translateY(0) rotate(-2.5deg)}50%{transform:translateY(-16px) rotate(2.5deg)}}
+@keyframes dc-sway{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(6deg) translateY(-10px)}}
+@keyframes dc-bob{0%,100%{transform:translateY(0) scale(1,1)}45%{transform:translateY(-14px) scale(.98,1.03)}70%{transform:translateY(0) scale(1.03,.97)}}
+@keyframes dc-pulse{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.07) rotate(1.5deg)}}
+@keyframes dc-spin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.05)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes dc-wiggle{0%,100%{transform:rotate(-4deg)}25%{transform:rotate(5deg) translateY(-6px)}50%{transform:rotate(-3deg)}75%{transform:rotate(4deg) translateY(-4px)}}
+
+/* destellos que sueltan al tocarlas */
+.dc-sp{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;pointer-events:none;color:#f4d488;
+  background:currentColor;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:dc-spark .95s ease-out forwards}
+@keyframes dc-spark{0%{opacity:1;transform:translate(0,0) scale(.3) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.5) rotate(160deg)}}
+
+/* protagonista del encabezado */
+.dc-hero{position:absolute;z-index:4;width:calc(var(--w) * var(--k,1));cursor:pointer;pointer-events:auto;transform:translate3d(var(--mx,0px),var(--my,0px),0);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.dc-hero .dc-p{opacity:0}
+.dc-hero.on .dc-p{animation:dc-pop 1.3s var(--muelle,cubic-bezier(.34,1.56,.64,1)) 1.2s both}
+.dc-hero.hit .dc-p{animation:dc-jump .8s var(--muelle,cubic-bezier(.34,1.56,.64,1)) both}
+.dc-hero.on .dc-a{animation:var(--an,dc-bob) var(--dur,4.6s) ease-in-out 2.6s infinite}
+.dc-hero .dc-a{filter:drop-shadow(0 26px 26px rgba(0,0,0,.5)) drop-shadow(0 0 28px rgba(200,110,255,.35))}
+.dc-neon .dc-hero .dc-a{filter:drop-shadow(0 0 26px rgba(200,110,255,.85)) drop-shadow(0 0 7px rgba(255,200,110,.7))}
+.dc-say{position:absolute;left:50%;bottom:104%;transform:translate(-50%,10px) scale(.8);transform-origin:50% 100%;white-space:nowrap;padding:9px 16px;border-radius:18px 18px 18px 4px;background:#fff;color:#251b2b;font:600 15px/1.2 "Fraunces",Georgia,serif;box-shadow:0 16px 36px -12px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .35s,transform .5s cubic-bezier(.34,1.56,.64,1)}
+.dc-say.v{opacity:1;transform:translate(-50%,0) scale(1)}
+
+@media (max-width:1000px){.dc-i.s2{display:none}.dc-i{opacity:.7}}
+@media (max-width:640px){.dc-i{opacity:.55}.dc-hero{display:none}}
+@media (prefers-reduced-motion:reduce){.dc-i .dc-p,.dc-hero .dc-p{opacity:1;transform:none;animation:none!important}.dc-a{animation:none!important}.dc-i{transform:none!important}}
