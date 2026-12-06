@@ -1,14 +1,14 @@
-/* Marcas decorativas con vida · Ovidio RecreArte
-   Aparecen con un salto al llegar a cada sección, flotan, se mueven con el scroll,
-   reaccionan al tocarlas y cada página tiene su protagonista en la cabecera. */
+/* Presentadoras con vida · Ovidio RecreArte
+   Cada sección la presenta un personaje que salta al llegar, habla en un bocadillo, flota y reacciona al tocarlo.
+   Viven en el espacio libre de arriba y abajo de cada sección: no tapan texto ni fotos (escritorio y móvil). */
 (() => {
   const sc = document.currentScript;
   const SET = sc.dataset.set;                 // "3d" | "neon"
-  const BASE = sc.dataset.base;               // carpeta de imágenes
+  const BASE = sc.dataset.base;
   const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  document.documentElement.classList.add('dc-' + SET);
+  const root = document.documentElement;
+  root.classList.add('dc-' + SET);
 
-  // clave → archivo (cada versión tiene los suyos)
   const FILES = {
     '3d': { rabbit:'conejo', hatrabbit:'chistera-conejo', wand:'varita', crystal:'bola-cristal', cards:'cartas', scarf:'panuelos-caja',
       dog:'perrito-globo', palette:'paleta-pintacaras', butterfly:'mariposa', puppet:'titere', book:'libro-magico', cake:'tarta', gift:'regalo',
@@ -22,26 +22,33 @@
       palm:'palmera', wave:'ola', poinsettia:'flor-pascua' }
   }[SET];
 
-  // cómo se mueve cada una
-  const ANIM = { balloon:'dc-sway', bouquet:'dc-sway', bubble:'dc-sway', uno:'dc-sway', heart:'dc-sway', parachute:'dc-sway', column:'dc-sway',
-    rabbit:'dc-bob', hatrabbit:'dc-bob', puppet:'dc-bob', dog:'dc-bob', ghost:'dc-bob', sun:'dc-spin', snow:'dc-spin', rocket:'dc-wiggle',
-    crystal:'dc-pulse', tree:'dc-pulse', bell:'dc-wiggle', wand:'dc-wiggle', scissors:'dc-wiggle', butterfly:'dc-pulse', dice:'dc-spin', bat:'dc-float' };
-  const SAY = { hatrabbit:'¡Abracadabra!', bouquet:'¡Que suban los globos!', dog:'¡Guau… de globo!', puppet:'¡Hola, hola, niños!', santa:'¡Jo, jo, jo!',
-    scissors:'¡Inauguramos!', crystal:'Veo… ¡una fiesta!', uno:'¡Hoy es tu día!', gift:'¡Sorpresa!', tree:'¡Feliz Navidad!', parachute:'¡Llega la fiesta!',
-    rocket:'¡3, 2, 1… fiesta!', witch:'¡Hola, hola!', heart:'Con mucho cariño' };
+  const ANIM = { balloon:'dc-sway', bouquet:'dc-sway', bubble:'dc-sway', uno:'dc-sway', heart:'dc-sway', parachute:'dc-sway', column:'dc-sway', arch:'dc-float',
+    rabbit:'dc-bob', hatrabbit:'dc-bob', puppet:'dc-bob', dog:'dc-bob', ghost:'dc-bob', santa:'dc-bob', sun:'dc-spin', snow:'dc-spin', dice:'dc-spin',
+    rocket:'dc-wiggle', bell:'dc-wiggle', wand:'dc-wiggle', scissors:'dc-wiggle', crystal:'dc-pulse', tree:'dc-pulse', butterfly:'dc-pulse', bat:'dc-float' };
 
-  // cada página: protagonista (d=3D, n=neón) y piezas que se reparten por las secciones
+  // lo que dice cada presentadora al llegar a su sección
+  const BYID = { enfoque:'No son globos: <em>¡son ambientes!</em>', incluye:'¡Todo esto <em>va incluido</em>!', galeria:'Mira <em>cómo quedan</em>…',
+    formatos:'Elige tu <em>punto de partida</em>', propuesta:'¡Cuéntame <em>tu idea</em>!', preguntas:'¿Dudas? <em>Te las resuelvo</em>', manifiesto:'Piensa, crea… <em>¡vive!</em>',
+    servicios:'¡Todo para <em>tu fiesta</em>!', trabajos:'Fiestas <em>recientes</em>' };
+  const BYCLS = { 'ops-sec':'Familias <em>felices</em>, ¡de verdad!', 'otros-sec':'¡Y hay <em>mucho más</em>!', cierre:'¡Nos vemos <em>en tu fiesta</em>!', 'tp-sec':'¡Esta temporada <em>hay magia</em>!',
+    'pr-sec':'De la idea <em>al gran día</em>', esp:'Decoración <em>a medida</em>', mani:'Más de <em>doce años</em> celebrando', 'prop-sec':'¡Cuéntame <em>tu idea</em>!' };
+  const GENERIC = ['¡Mira <em>esto</em>!', '¡Ahora viene <em>lo bueno</em>!', '¡Atento, <em>que sorprendemos</em>!'];
+  const EXTRA = ['¡Hola! ¿<em>Jugamos</em>?', '¡Vamos a <em>celebrarlo</em>!', '¡Pídenos <em>tu idea</em>!', '¡Eso es <em>magia</em>!', '¡Qué <em>fiesta</em> más buena!'];
+  const HERO = { hatrabbit:'¡Abracadabra!', bouquet:'¡Que suban <em>los globos</em>!', dog:'¡Guau… <em>de globo</em>!', puppet:'¡Hola, <em>hola niños</em>!', santa:'¡Jo, jo, <em>jo</em>!',
+    scissors:'¡Inauguramos!', crystal:'Veo… <em>¡una fiesta!</em>', uno:'¡Hoy es <em>tu día</em>!', gift:'¡<em>Sorpresa</em>!', tree:'¡Feliz <em>Navidad</em>!', parachute:'¡Llega <em>la fiesta</em>!',
+    rocket:'¡3, 2, 1… <em>fiesta</em>!', witch:'¡Hola, <em>hola</em>!', heart:'Con mucho <em>cariño</em>' };
+
   const PAGES = {
     index: { hero:{ d:'hatrabbit', n:'crystal' }, keys:['bouquet','wand','crown','rocket','uno','confetti','rabbit','dice','cake','parachute','gift','butterfly','palette','tree','popcorn','kings','heart','sun','lollipop','rings'], n:['crystal','rocket','dice','parachute','uno','popcorn','lollipop','kings','tree','palm','wave','bell','baby','rings','scissors','bucket','scarf'] },
     'decoracion-con-globos': { hero:{ d:'bouquet', n:'uno' }, keys:['uno','bubble','column','balloon','confetti','gift','arch','bouquet','cake','parachute','heart','crown'], n:['uno','parachute','rocket','popcorn','lollipop','baby','rings','scissors','kings','bell'] },
-    'show-de-magia': { hero:{ d:'hatrabbit', n:'crystal' }, keys:['wand','rabbit','scarf','dice','cards','crystal','confetti','rocket','kings','book'], n:['crystal','dice','scarf','rocket','bat','witch','kings','ghost','parachute'] },
-    'pintacaras-y-globoflexia': { hero:{ d:'dog', n:'parachute' }, keys:['palette','butterfly','balloon','lollipop','bouquet','confetti','sun','bucket','heart','popcorn'], n:['parachute','lollipop','bucket','popcorn','rocket','baby','uno','crystal'] },
-    'animacion-infantil': { hero:{ d:'bouquet', n:'rocket' }, keys:['confetti','lollipop','popcorn','gift','cake','parachute','bucket','sun','balloon','dog','rocket','uno'], n:['rocket','parachute','popcorn','lollipop','bucket','uno','dice','baby'] },
-    'titeres-y-cuentacuentos': { hero:{ d:'puppet', n:'witch' }, keys:['book','confetti','crown','wand','butterfly','ghost','witch','bat','rabbit','heart'], n:['witch','bat','ghost','crystal','kings','dice','scarf','rocket'] },
-    'navidad-y-personajes': { hero:{ d:'santa', n:'tree' }, keys:['tree','bell','kings','snow','camel','reindeer','poinsettia','gift','heart','confetti'], n:['tree','bell','kings','camel','reindeer','poinsettia','rocket','parachute'] },
-    'empresas-e-inauguraciones': { hero:{ d:'scissors', n:'scissors' }, keys:['uno','confetti','crown','rocket','balloon','gift','bouquet','kings','parachute','rings'], n:['scissors','rocket','kings','uno','parachute','rings','bell','crystal'] },
-    'sobre-ovidio': { hero:{ d:'heart', n:'crystal' }, keys:['book','heart','wand','rabbit','palm','wave','sun','butterfly','crystal'], n:['crystal','palm','wave','rings','baby','kings','rocket'] },
-    contacto: { hero:{ d:'gift', n:'parachute' }, keys:['bouquet','confetti','heart','balloon','palm','wave','sun'], n:['parachute','palm','wave','rocket','crystal'] }
+    'show-de-magia': { hero:{ d:'hatrabbit', n:'crystal' }, keys:['wand','rabbit','scarf','cards','crystal','confetti','kings','book','dice','rocket'], n:['crystal','dice','scarf','rocket','bat','witch','kings','ghost','parachute'] },
+    'pintacaras-y-globoflexia': { hero:{ d:'dog', n:'parachute' }, keys:['palette','butterfly','balloon','lollipop','bouquet','confetti','sun','heart','popcorn'], n:['parachute','lollipop','bucket','popcorn','rocket','baby','uno','crystal'] },
+    'animacion-infantil': { hero:{ d:'bouquet', n:'rocket' }, keys:['confetti','lollipop','popcorn','gift','cake','balloon','dog','sun','uno'], n:['rocket','parachute','popcorn','lollipop','bucket','uno','dice','baby'] },
+    'titeres-y-cuentacuentos': { hero:{ d:'puppet', n:'witch' }, keys:['book','confetti','crown','wand','butterfly','ghost','rabbit','heart'], n:['witch','bat','ghost','crystal','kings','dice','scarf','rocket'] },
+    'navidad-y-personajes': { hero:{ d:'santa', n:'tree' }, keys:['tree','bell','kings','snow','gift','heart','confetti'], n:['tree','bell','kings','camel','reindeer','poinsettia','rocket','parachute'] },
+    'empresas-e-inauguraciones': { hero:{ d:'scissors', n:'scissors' }, keys:['uno','confetti','crown','balloon','gift','bouquet','kings','rings'], n:['scissors','rocket','kings','uno','parachute','rings','bell','crystal'] },
+    'sobre-ovidio': { hero:{ d:'heart', n:'crystal' }, keys:['book','heart','wand','rabbit','sun','butterfly','crystal'], n:['crystal','palm','wave','rings','baby','kings','rocket'] },
+    contacto: { hero:{ d:'gift', n:'parachute' }, keys:['bouquet','confetti','heart','balloon','sun'], n:['parachute','palm','wave','rocket','crystal'] }
   };
 
   const slug = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') || 'index';
@@ -49,112 +56,144 @@
   const keys = (SET === 'neon' ? cfg.n : cfg.keys).filter(k => FILES[k]);
   if (!keys.length) return;
 
-  const k = () => Math.max(.5, Math.min(1, innerWidth / 1440));
-  const setK = () => document.documentElement.style.setProperty('--k', k());
-  setK(); addEventListener('resize', setK);
-
-  const rnd = s => { const x = Math.sin(s * 9301 + 49297) * 233280; return x - Math.floor(x); };
-  const SIZE = { column:120, uno:112, bubble:112, arch:190, bouquet:130, balloon:80, confetti:130, gift:116, cake:128, rabbit:110, hatrabbit:140, wand:120,
-    crystal:112, cards:118, scarf:130, dog:124, palette:140, butterfly:120, puppet:132, book:146, crown:120, lollipop:104, popcorn:104, chalice:96, rings:120,
-    baby:118, scissors:136, santa:130, tree:112, bell:104, kings:132, snow:116, pumpkin:112, ghost:104, heart:100, sun:112, rocket:112, dice:110,
-    parachute:116, bucket:108, witch:124, bat:130, camel:120, reindeer:100, palm:112, wave:124, poinsettia:112 };
-
-  const files = new Set();
-  const img = key => { const f = BASE + FILES[key] + '.webp'; files.add(f); return f; };
-
-  const mkImg = (key, alt = '') => {
-    const i = new Image(); i.src = img(key); i.alt = alt; i.decoding = 'async'; i.loading = 'lazy'; i.draggable = false; i.className = 'dc-a';
-    return i;
+  // medidas según pantalla
+  const M = () => {
+    const w = innerWidth, k = Math.max(.82, Math.min(1.08, w / 1440));
+    if (w < 700) return { P: 150, C: 112, H: 200 };
+    if (w < 1100) return { P: Math.round(170 * k), C: Math.round(120 * k), H: Math.round(220 * k) };
+    return { P: Math.round(205 * k), C: Math.round(140 * k), H: Math.round(260 * k) };
   };
 
-  // destellos
+  const mkImg = key => { const i = new Image(); i.src = BASE + FILES[key] + '.webp'; i.alt = ''; i.decoding = 'async'; i.draggable = false; i.className = 'dc-a'; return i; };
+
   const burst = (el, n = 9) => {
     for (let j = 0; j < n; j++) {
       const s = document.createElement('i'); s.className = 'dc-sp';
-      const a = Math.random() * Math.PI * 2, d = 50 + Math.random() * 70;
-      s.style.setProperty('--dx', Math.cos(a) * d + 'px'); s.style.setProperty('--dy', Math.sin(a) * d - 20 + 'px');
-      s.style.color = ['#f4d488', '#ffd7f0', '#d9b8ff', '#ffbf6b'][j % 4]; s.style.width = s.style.height = (8 + Math.random() * 12) + 'px';
+      const a = Math.random() * Math.PI * 2, d = 55 + Math.random() * 80;
+      s.style.setProperty('--dx', Math.cos(a) * d + 'px'); s.style.setProperty('--dy', Math.sin(a) * d - 24 + 'px');
+      s.style.color = ['#f4d488', '#ffd7f0', '#d9b8ff', '#ffbf6b'][j % 4]; s.style.width = s.style.height = (9 + Math.random() * 13) + 'px';
       el.appendChild(s); setTimeout(() => s.remove(), 1000);
     }
   };
-  const react = el => { if (reduce) return; el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); burst(el); setTimeout(() => el.classList.remove('hit'), 850); };
+  const react = (act, bub, texts) => {
+    if (!reduce) { act.classList.remove('hit', 'shake'); void act.offsetWidth; act.classList.add('hit'); burst(act); setTimeout(() => act.classList.remove('hit'), 900); }
+    if (bub && texts) { bub.innerHTML = texts[(act._n = ((act._n || 0) + 1)) % texts.length]; bub.classList.add('v'); }
+  };
 
-  // ---- secciones donde van las piezas ----
-  const secs = [...document.querySelectorAll('section.sec, section.cierre, section.conf-sec, section.tp-sec')].filter((s, i, a) => a.indexOf(s) === i);
-  const items = [];
-  let ki = 0, n = 0;
+  // construye un personaje (presentadora, compañera o protagonista)
+  const build = (cls, key, side, text, extra) => {
+    const wrap = document.createElement('div'); wrap.className = cls + ' ' + side; wrap.setAttribute('aria-hidden', 'true');
+    const act = document.createElement('div'); act.className = 'dc-act';
+    act.style.setProperty('--an', ANIM[key] || 'dc-float'); act.style.setProperty('--dur', (5 + Math.random() * 3.5).toFixed(1) + 's');
+    const p = document.createElement('div'); p.className = 'dc-p'; p.appendChild(mkImg(key)); act.appendChild(p); wrap.appendChild(act);
+    let bub = null;
+    if (text) {
+      bub = document.createElement('div'); bub.className = 'dc-bub'; bub.innerHTML = text; wrap.appendChild(bub);
+      const all = [text, ...extra]; const go = () => react(act, bub, all);
+      act.addEventListener('pointerenter', go); act.addEventListener('click', go);
+    } else { act.addEventListener('pointerenter', () => react(act)); act.addEventListener('click', () => react(act)); }
+    return { wrap, act, bub };
+  };
+
+  const secs = [...document.querySelectorAll('section.sec, section.cierre, section.tp-sec')].filter((s, i, a) => a.indexOf(s) === i);
+  const pads = [];
+  const actors = [];
+  let ki = 0;
+
   secs.forEach((sec, si) => {
-    const dark = sec.classList.contains('sec-noche');
-    const host = document.createElement('div'); host.className = 'dc'; host.setAttribute('aria-hidden', 'true');
     if (getComputedStyle(sec).position === 'static') sec.style.position = 'relative';
-    sec.classList.add('dc-host'); sec.prepend(host);
-    for (let j = 0; j < 2; j++) {
-      const key = keys[ki++ % keys.length];
-      const left = (si + j) % 2 === 0;
-      const el = document.createElement('div'); el.className = 'dc-i' + (j ? ' s2' : '');
-      const r1 = rnd(++n), r2 = rnd(n + 77), r3 = rnd(n + 31);
-      const y = j === 0 ? 8 + r1 * 24 : 58 + r1 * 28;
-      el.style.setProperty('--w', Math.round((SIZE[key] || 110) * (dark ? .95 : 1) * (.9 + r2 * .25)) + 'px');
-      el.style[left ? 'left' : 'right'] = (0.2 + r3 * 1.8) + '%';
-      el.style.top = y + '%';
-      el.style.setProperty('--dl', (j * .25 + r2 * .35).toFixed(2) + 's');
-      el.style.setProperty('--dur', (5.5 + r3 * 4).toFixed(1) + 's');
-      el.style.setProperty('--an', ANIM[key] || 'dc-float');
-      const p = document.createElement('div'); p.className = 'dc-p'; p.appendChild(mkImg(key));
-      el.appendChild(p); host.appendChild(el);
-      el.addEventListener('pointerenter', () => react(el)); el.addEventListener('click', () => react(el));
-      items.push({ el, sec, depth: (j ? -1 : 1) * (.05 + r2 * .12) });
+    sec.classList.add('dc-host');
+    const id = sec.id, cl = [...sec.classList];
+    const text = BYID[id] || BYCLS[cl.find(c => BYCLS[c])] || GENERIC[si % GENERIC.length];
+    const side = si % 2 === 0 ? 'dl' : 'dr', opp = side === 'dl' ? 'dr' : 'dl';
+    const pres = build('dc-pres', keys[ki++ % keys.length], side, text, EXTRA.slice(si % 3, si % 3 + 3));
+    sec.prepend(pres.wrap);
+    actors.push({ ...pres, sec, kind: 'pres', delay: .1 });
+    let comp = null;
+    if (si < secs.length - 1) {
+      comp = build('dc-comp', keys[ki++ % keys.length], side, null, []);
+      sec.appendChild(comp.wrap);
+      actors.push({ ...comp, sec, kind: 'comp', delay: .35 });
     }
+    pads.push({ sec, pres: pres.wrap, comp: comp && comp.wrap });
   });
 
-  // ---- protagonista de la cabecera ----
+  // personaje principal de la cabecera
   const hero = document.querySelector('.hs, .hero-cine');
-  let heroEl = null;
+  let heroObj = null;
   if (hero) {
     const key = cfg.hero[SET === 'neon' ? 'n' : 'd'];
     if (FILES[key]) {
-      heroEl = document.createElement('div'); heroEl.className = 'dc-hero';
-      heroEl.style.setProperty('--w', (key === 'bouquet' || key === 'hatrabbit' ? 250 : 220) + 'px');
-      heroEl.style.setProperty('--an', ANIM[key] || 'dc-bob');
-      const media = hero.querySelector('.hs-media');
-      if (media) { heroEl.style.left = '-14%'; heroEl.style.bottom = '-34px'; media.appendChild(heroEl); }
-      else if (hero.classList.contains('hero-cine')) { heroEl.style.right = '5%'; heroEl.style.top = '24%'; hero.appendChild(heroEl); }
-      else { heroEl.style.right = '6%'; heroEl.style.bottom = '8%'; hero.appendChild(heroEl); }
-      const p = document.createElement('div'); p.className = 'dc-p'; p.appendChild(mkImg(key)); heroEl.appendChild(p);
-      const say = SAY[key]; let bub;
-      if (say) { bub = document.createElement('span'); bub.className = 'dc-say'; bub.textContent = say; heroEl.appendChild(bub); }
-      heroEl.setAttribute('aria-hidden', 'true');
-      const hello = () => { if (bub) { bub.classList.add('v'); setTimeout(() => bub.classList.remove('v'), 2600); } };
-      heroEl.addEventListener('pointerenter', () => { react(heroEl); hello(); }); heroEl.addEventListener('click', () => { react(heroEl); hello(); });
-      setTimeout(() => { heroEl.classList.add('on'); setTimeout(() => { burst(heroEl, 10); hello(); }, 1500); }, 300);
-      if (!reduce) setInterval(() => { if (!document.hidden) burst(heroEl, 4); }, 6500);
-      // sigue suavemente al ratón
-      if (!reduce && matchMedia('(pointer:fine)').matches) hero.addEventListener('pointermove', e => {
-        const r = hero.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-        heroEl.style.setProperty('--mx', (-x * 26) + 'px'); heroEl.style.setProperty('--my', (-y * 18) + 'px');
-      });
+      const index = hero.classList.contains('hero-cine');
+      if (!index || innerWidth >= 1000) {
+        heroObj = build('dc-prota', key, 'dr', HERO[key] || '¡Hola!', EXTRA);
+        heroObj.wrap.classList.add(index ? 'ft' : 'fl'); hero.appendChild(heroObj.wrap);
+        if (getComputedStyle(hero).position === 'static') hero.style.position = 'relative';
+        actors.push({ ...heroObj, sec: hero, kind: 'hero', delay: 1.1 });
+      }
     }
   }
 
-  // ---- aparecen al verse + paralaje ----
-  const vis = new Set();
+  // espacio libre: sube el relleno de cada sección lo justo para que quepa el personaje
+  const layout = () => {
+    const m = M();
+    pads.forEach(({ sec, pres, comp }) => {
+      sec.style.paddingTop = ''; sec.style.paddingBottom = '';
+      const cs = getComputedStyle(sec), pt = parseFloat(cs.paddingTop), pb = parseFloat(cs.paddingBottom);
+      pres.style.setProperty('--dh', m.P + 'px'); pres.style.setProperty('--top', '16px');
+      const needT = m.P + 16 + 34; if (pt < needT) sec.style.paddingTop = needT + 'px';
+      if (comp) { comp.style.setProperty('--dh', m.C + 'px'); comp.style.setProperty('--bot', '12px'); const needB = m.C + 12 + 30; if (pb < needB) sec.style.paddingBottom = needB + 'px'; }
+    });
+    if (heroObj) {
+      const index = hero.classList.contains('hero-cine');
+      let h = index ? Math.round(m.H * .85) : m.H;
+      if (!index) {
+        // que quepa a la vista: usa el hueco que deja el contenido de la cabecera dentro de la pantalla
+        hero.style.paddingBottom = '';
+        const g = hero.querySelector('.hs-grid') || hero, bottom = g.getBoundingClientRect().bottom - hero.getBoundingClientRect().top;
+        h = Math.max(150, Math.min(m.H, Math.round(innerHeight - bottom - 56)));
+      }
+      heroObj.wrap.style.setProperty('--dh', h + 'px');
+      if (!index) hero.style.paddingTop = innerWidth >= 1100 ? '122px' : '';
+      if (index) heroObj.wrap.style.setProperty('--topy', '22%');
+      else { const pb = parseFloat(getComputedStyle(hero).paddingBottom), need = h + 16 + 30; if (pb < need) hero.style.paddingBottom = need + 'px'; heroObj.wrap.style.setProperty('--bot', '16px'); }
+    }
+  };
+  layout(); let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 150); });
+
+  // aparecen al verse
   const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { vis.add(e.target); items.filter(i => i.sec === e.target).forEach(i => i.el.classList.add('on')); }
-    else vis.delete(e.target);
-  }), { rootMargin: '0px 0px -12% 0px', threshold: .08 });
-  secs.forEach(s => io.observe(s));
+    const a = actors.find(x => x.wrap === e.target); if (!a) return;
+    if (e.isIntersecting && !a.act.classList.contains('on')) {
+      a.act.style.setProperty('--dl', a.delay + 's'); a.act.classList.add('on');
+      setTimeout(() => { burst(a.act, 8); if (a.bub) a.bub.classList.add('v'); }, (a.delay + .75) * 1000);
+      if (a.bub && a.kind !== 'hero') setTimeout(() => a.bub.classList.remove('v'), (a.delay + 7.5) * 1000);
+    }
+    a.on = e.isIntersecting;
+  }), { threshold: .35 });
+  actors.forEach(a => io.observe(a.wrap));
 
   if (!reduce) {
+    // de vez en cuando llaman la atención
+    setInterval(() => {
+      if (document.hidden) return;
+      const vis = actors.filter(a => a.on); if (!vis.length) return;
+      const a = vis[Math.floor(Math.random() * vis.length)];
+      a.act.classList.remove('shake'); void a.act.offsetWidth; a.act.classList.add('shake');
+      setTimeout(() => a.act.classList.remove('shake'), 950);
+      if (a.bub && !a.bub.classList.contains('v')) { a.bub.classList.add('v'); setTimeout(() => a.bub.classList.remove('v'), 3200); }
+    }, 5200);
+    // un pequeño paralaje con el scroll
     let tick = false;
     const upd = () => {
       tick = false; const vh = innerHeight;
-      items.forEach(i => {
-        if (!vis.has(i.sec)) return;
-        const r = i.sec.getBoundingClientRect();
-        i.el.style.setProperty('--py', ((r.top + r.height / 2 - vh / 2) * i.depth).toFixed(1) + 'px');
+      actors.forEach(a => {
+        if (!a.on || a.kind === 'hero') return;
+        const r = a.sec.getBoundingClientRect();
+        const d = Math.max(-10, Math.min(10, (r.top + r.height / 2 - vh / 2) * (a.kind === 'comp' ? -.02 : .02)));
+        a.act.style.setProperty('--py', d.toFixed(1) + 'px');
       });
     };
     addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
-    upd();
   }
 })();
