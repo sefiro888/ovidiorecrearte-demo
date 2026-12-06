@@ -61,7 +61,7 @@
     const w = innerWidth, k = Math.max(.82, Math.min(1.08, w / 1440));
     if (w < 700) return { P: 150, C: 112, H: 200 };
     if (w < 1100) return { P: Math.round(170 * k), C: Math.round(120 * k), H: Math.round(220 * k) };
-    return { P: Math.round(205 * k), C: Math.round(140 * k), H: Math.round(260 * k) };
+    return { P: Math.round(235 * k), C: Math.round(150 * k), H: Math.round(260 * k) };
   };
 
   const mkImg = key => { const i = new Image(); i.src = BASE + FILES[key] + '.webp'; i.alt = ''; i.decoding = 'async'; i.draggable = false; i.className = 'dc-a'; return i; };

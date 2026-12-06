@@ -2,8 +2,8 @@
    Viven en el espacio libre de arriba y abajo de cada sección, así nunca tapan texto ni fotos. */
 .dc-host{isolation:isolate}
 .dc-pres,.dc-comp{position:absolute;z-index:3;display:flex;align-items:flex-end;gap:14px;pointer-events:none;height:var(--dh)}
-.dc-pres.dl,.dc-comp.dl{left:clamp(14px,4.5vw,84px)}
-.dc-pres.dr,.dc-comp.dr{right:clamp(14px,4.5vw,84px);flex-direction:row-reverse}
+.dc-pres.dl,.dc-comp.dl{left:max(14px,calc((100% - 1280px) / 2))}
+.dc-pres.dr,.dc-comp.dr{right:max(14px,calc((100% - 1280px) / 2));flex-direction:row-reverse}
 .dc-pres{top:var(--top,18px)}
 .dc-comp{bottom:var(--bot,14px);top:auto}
 
@@ -44,8 +44,8 @@
 
 /* protagonista del encabezado (también en el espacio libre) */
 .dc-prota{position:absolute;z-index:4;display:flex;align-items:flex-end;gap:14px;height:var(--dh);pointer-events:none}
-.dc-prota.dl{left:clamp(14px,4.5vw,84px)}
-.dc-prota.dr{right:clamp(14px,5vw,90px);flex-direction:row-reverse}
+.dc-prota.dl{left:max(14px,calc((100% - 1280px) / 2))}
+.dc-prota.dr{right:max(14px,calc((100% - 1280px) / 2));flex-direction:row-reverse}
 .dc-prota.fl{bottom:var(--bot,16px)}
 .dc-prota.ft{top:var(--topy,22%)}
 
