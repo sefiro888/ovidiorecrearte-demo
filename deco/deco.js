@@ -126,7 +126,7 @@
     const key = cfg.hero[SET === 'neon' ? 'n' : 'd'];
     if (FILES[key]) {
       const index = hero.classList.contains('hero-cine');
-      if (!index || innerWidth >= 1000) {
+      if (!index) {   // la cabecera de la portada va limpia, sin personaje
         heroObj = build('dc-prota', key, 'dr', HERO[key] || '¡Hola!', EXTRA);
         heroObj.wrap.classList.add(index ? 'ft' : 'fl'); hero.appendChild(heroObj.wrap);
         if (getComputedStyle(hero).position === 'static') hero.style.position = 'relative';
