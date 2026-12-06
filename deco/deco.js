@@ -111,19 +111,20 @@
   let ki = 0;
 
   // versión definitiva: sin presentadoras flotantes por las secciones (pesaban y hacían rebotar el scroll)
-  const SOLO_CABECERA = true;
+  // solo dos por página, fuera de la cabecera: la primera sección y una del medio
+  const ELEGIDAS = new Set([0, Math.max(2, Math.floor(secs.length / 2))]);
   secs.forEach((sec, si) => {
-    if (SOLO_CABECERA) return;
+    if (!ELEGIDAS.has(si)) return;
     if (getComputedStyle(sec).position === 'static') sec.style.position = 'relative';
     sec.classList.add('dc-host');
     const id = sec.id, cl = [...sec.classList];
     const text = (id === 'enfoque' && slug !== 'decoracion-con-globos' ? null : BYID[id]) || BYCLS[cl.find(c => BYCLS[c])] || GENERIC[si % GENERIC.length];
     const side = si % 2 === 0 ? 'dl' : 'dr', opp = side === 'dl' ? 'dr' : 'dl';
-    const pres = build('dc-pres', keys[ki++ % keys.length], side, text, EXTRA.slice(si % 3, si % 3 + 3));
+    const pres = build('dc-pres', si === 0 ? heroKey : keys[ki++ % keys.length], si === 0 ? 'dr' : 'dl', text, EXTRA.slice(si % 3, si % 3 + 3));
     sec.prepend(pres.wrap);
     actors.push({ ...pres, sec, kind: 'pres', delay: .1 });
     let comp = null;
-    if (si < secs.length - 1) {
+    if (false) {
       comp = build('dc-comp', keys[ki++ % keys.length], side, null, []);
       sec.appendChild(comp.wrap);
       actors.push({ ...comp, sec, kind: 'comp', delay: .35 });
@@ -138,7 +139,7 @@
     const key = cfg.hero[SET === 'neon' ? 'n' : 'd'];
     if (FILES[key]) {
       const index = hero.classList.contains('hero-cine');
-      if (!index && innerWidth >= 1000) {   // un solo personaje, solo en ordenador; portada y móvil van limpios
+      if (false) {   // un solo personaje, solo en ordenador; portada y móvil van limpios
         heroObj = build('dc-prota', key, 'dr', HERO[key] || '¡Hola!', EXTRA);
         heroObj.wrap.classList.add(index ? 'ft' : 'fl'); hero.appendChild(heroObj.wrap);
         if (getComputedStyle(hero).position === 'static') hero.style.position = 'relative';

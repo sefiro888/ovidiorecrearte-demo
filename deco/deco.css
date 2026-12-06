@@ -71,4 +71,4 @@ a:hover .mi-img,li:hover .mi-img,.opc-in:hover .mi-img{transform:translateY(-4px
 @media (max-width:700px){.precio-ico,.precio-ico .mi-img{width:110px;height:110px}}
 
 /* móvil: iconos sin sombras filtradas (pesan al hacer scroll) */
-@media (max-width:900px),(pointer:coarse){.mi-img{filter:none}.dc-prota{display:none}}
+@media (max-width:900px),(pointer:coarse){.mi-img{filter:none}}
