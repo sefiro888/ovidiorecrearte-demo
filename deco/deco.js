@@ -54,6 +54,7 @@
   const slug = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') || 'index';
   const cfg = PAGES[slug] || PAGES.index;
   const keys = (SET === 'neon' ? cfg.n : cfg.keys).filter(k => FILES[k]);
+  Object.keys(FILES).forEach(k => { if (!keys.includes(k)) keys.push(k); });   // para que no se repitan seguidas
   if (!keys.length) return;
 
   // medidas según pantalla
@@ -159,7 +160,8 @@
       else { const pb = parseFloat(getComputedStyle(hero).paddingBottom), need = h + 16 + 30; if (pb < need) hero.style.paddingBottom = need + 'px'; heroObj.wrap.style.setProperty('--bot', '16px'); }
     }
   };
-  layout(); let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 150); });
+  layout(); let rt, lastW = innerWidth;
+  addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(layout, 150); });
 
   // aparecen al verse
   const io = new IntersectionObserver(es => es.forEach(e => {
@@ -167,12 +169,12 @@
     if (e.isIntersecting && !a.act.classList.contains('on')) {
       a.act.style.setProperty('--dl', a.delay + 's'); a.act.classList.add('on');
       setTimeout(() => { burst(a.act, 8); if (a.bub) a.bub.classList.add('v'); }, (a.delay + .75) * 1000);
-      if (a.bub && a.kind !== 'hero') setTimeout(() => a.bub.classList.remove('v'), (a.delay + 7.5) * 1000);
     }
     a.on = e.isIntersecting;
   }), { threshold: .35 });
   actors.forEach(a => io.observe(a.wrap));
 
+  const touch = matchMedia('(pointer:coarse)').matches;
   if (!reduce) {
     // de vez en cuando llaman la atención
     setInterval(() => {
@@ -194,6 +196,6 @@
         a.act.style.setProperty('--py', d.toFixed(1) + 'px');
       });
     };
-    addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+    if (!touch) addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
   }
 })();
