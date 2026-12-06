@@ -22,12 +22,15 @@
     neon: { rocket:'cohete', dice:'dado', scarf:'panuelo', crystal:'bola-cristal', parachute:'paracaidas', bucket:'cubo-pala', popcorn:'palomitas',
       lollipop:'piruleta', baby:'chupete-sonajero', chalice:'caliz', rings:'anillos', uno:'numero-uno', scissors:'tijera-lazo', witch:'bruja',
       bat:'murcielago', ghost:'fantasma', tree:'arbol-navidad', bell:'campana', kings:'corona-reyes', camel:'camello', reindeer:'reno',
-      palm:'palmera', wave:'ola', poinsettia:'flor-pascua' }
+      palm:'palmera', wave:'ola', poinsettia:'flor-pascua',
+      arch:'arco-globos', pumpkin:'calabaza', cards:'cartas', hatrabbit:'chistera-conejo', column:'columna-globos', rabbit:'conejo', confetti:'confeti', snow:'copo-nieve',
+      crown:'corona-fiesta', heart:'globo-corazon', balloon:'globo', santa:'gorro-noel', book:'libro-cuentos', butterfly:'mariposa', palette:'paleta-pintacaras',
+      chest:'panuelos-cofre', dog:'perrito-globo', bouquet:'ramo-globos', gift:'regalo', sun:'sol-gafas', cake:'tarta', puppet:'titere', wand:'varita' }
   }[SET];
 
   const ANIM = { balloon:'dc-sway', bouquet:'dc-sway', bubble:'dc-sway', uno:'dc-sway', heart:'dc-sway', parachute:'dc-sway', column:'dc-sway', arch:'dc-float',
     rabbit:'dc-bob', hatrabbit:'dc-bob', puppet:'dc-bob', dog:'dc-bob', ghost:'dc-bob', santa:'dc-bob', sun:'dc-spin', snow:'dc-spin', dice:'dc-spin',
-    rocket:'dc-wiggle', clubs:'dc-wiggle', drum:'dc-wiggle', marionette:'dc-sway', kite:'dc-sway', moon:'dc-sway', pinwheel:'dc-spin', bflower:'dc-pulse', glitter:'dc-pulse', pinata:'dc-sway', soap:'dc-float', bell:'dc-wiggle', wand:'dc-wiggle', scissors:'dc-wiggle', crystal:'dc-pulse', tree:'dc-pulse', butterfly:'dc-pulse', bat:'dc-float' };
+    rocket:'dc-wiggle', clubs:'dc-wiggle', drum:'dc-wiggle', marionette:'dc-sway', kite:'dc-sway', moon:'dc-sway', pinwheel:'dc-spin', bflower:'dc-pulse', glitter:'dc-pulse', pinata:'dc-sway', soap:'dc-float', bell:'dc-wiggle', wand:'dc-wiggle', scissors:'dc-wiggle', crystal:'dc-pulse', tree:'dc-pulse', butterfly:'dc-pulse', bat:'dc-float', arch:'dc-float', cake:'dc-bob', rabbit:'dc-bob', cards:'dc-wiggle', sun:'dc-spin', snow:'dc-spin', heart:'dc-sway', puppet:'dc-bob', dog:'dc-bob', book:'dc-pulse', chest:'dc-wiggle' };
 
   // lo que dice cada presentadora al llegar a su sección
   const BYID = { enfoque:'No son globos: <em>¡son ambientes!</em>', incluye:'¡Todo esto <em>va incluido</em>!', galeria:'Mira <em>cómo quedan</em>…',
@@ -39,27 +42,28 @@
   const EXTRA = ['¡Hola! ¿<em>Jugamos</em>?', '¡Vamos a <em>celebrarlo</em>!', '¡Pídenos <em>tu idea</em>!', '¡Eso es <em>magia</em>!', '¡Qué <em>fiesta</em> más buena!'];
   const HERO = { hatrabbit:'¡Abracadabra!', bouquet:'¡Que suban <em>los globos</em>!', dog:'¡Guau… <em>de globo</em>!', puppet:'¡Hola, <em>hola niños</em>!', santa:'¡Jo, jo, <em>jo</em>!',
     scissors:'¡Inauguramos!', crystal:'Veo… <em>¡una fiesta!</em>', uno:'¡Hoy es <em>tu día</em>!', gift:'¡<em>Sorpresa</em>!', tree:'¡Feliz <em>Navidad</em>!', parachute:'¡Llega <em>la fiesta</em>!',
-    rocket:'¡3, 2, 1… <em>fiesta</em>!', witch:'¡Hola, <em>hola</em>!', heart:'Con mucho <em>cariño</em>', pinata:'¡A <em>por los caramelos</em>!', marionette:'¡Mira, <em>sin manos</em>!', envelope:'Te escribo <em>hoy mismo</em>' };
+    rocket:'¡3, 2, 1… <em>fiesta</em>!', witch:'¡Hola, <em>hola</em>!', heart:'Con mucho <em>cariño</em>', pinata:'¡A <em>por los caramelos</em>!', marionette:'¡Mira, <em>sin manos</em>!', envelope:'Te escribo <em>hoy mismo</em>', rabbit:'¡Hola! Soy <em>Ovidio</em>', cards:'Elige <em>una carta</em>', arch:'¡Hagamos <em>un arco</em>!', cake:'¡<em>Feliz</em> cumple!', palette:'¡Elige <em>tu color</em>!', book:'Érase <em>una vez</em>…', sun:'¡Verano <em>de fiesta</em>!', wand:'¡<em>Magia</em>!' };
 
   const PAGES = {
-    index: { hero:{ d:'hatrabbit', n:'crystal' }, keys:['bouquet','wand','crown','pinata','uno','confetti','rabbit','drum','cake','floralarch','gift','butterfly','palette','tree','popcorn','kings','heart','sun','lollipop','rings'], n:['crystal','rocket','dice','parachute','uno','popcorn','lollipop','kings','tree','palm','wave','bell','baby','rings','scissors','bucket','scarf'] },
-    'decoracion-con-globos': { hero:{ d:'bouquet', n:'uno' }, keys:['uno','bubble','column','balloon','confetti','gift','arch','bouquet','cake','moon','floralarch','heart','crown','champagne','soap'], n:['uno','parachute','rocket','popcorn','lollipop','baby','rings','scissors','kings','bell'] },
-    'show-de-magia': { hero:{ d:'hatrabbit', n:'crystal' }, keys:['wand','rabbit','scarf','cards','crystal','cape','glitter','mask','watch','kings','book','confetti'], n:['crystal','dice','scarf','rocket','bat','witch','kings','ghost','parachute'] },
-    'pintacaras-y-globoflexia': { hero:{ d:'dog', n:'parachute' }, keys:['palette','paintjar','butterfly','bflower','reel','balloon','lollipop','soap','pinwheel','sun','heart','popcorn'], n:['parachute','lollipop','bucket','popcorn','rocket','baby','uno','crystal'] },
-    'animacion-infantil': { hero:{ d:'pinata', n:'rocket' }, keys:['pinata','clubs','drum','kite','pinwheel','confetti','cupcake','popcorn','soap','gift','cake','balloon','dog','sun','uno'], n:['rocket','parachute','popcorn','lollipop','bucket','uno','dice','baby'] },
-    'titeres-y-cuentacuentos': { hero:{ d:'marionette', n:'witch' }, keys:['puppet','marionette','stage','book','mask','cape','wand','butterfly','rabbit','heart','glitter'], n:['witch','bat','ghost','crystal','kings','dice','scarf','rocket'] },
-    'navidad-y-personajes': { hero:{ d:'santa', n:'tree' }, keys:['tree','bell','kings','snow','gift','heart','confetti'], n:['tree','bell','kings','camel','reindeer','poinsettia','rocket','parachute'] },
-    'empresas-e-inauguraciones': { hero:{ d:'scissors', n:'scissors' }, keys:['ticket','champagne','scissors','confetti','crown','uno','envelope','rosette','kings','rings','balloon','bouquet'], n:['scissors','rocket','kings','uno','parachute','rings','bell','crystal'] },
-    'sobre-ovidio': { hero:{ d:'heart', n:'crystal' }, keys:['book','heart','rosette','watch','wand','rabbit','sun','envelope','butterfly','crystal'], n:['crystal','palm','wave','rings','baby','kings','rocket'] },
-    contacto: { hero:{ d:'envelope', n:'parachute' }, keys:['envelope','bouquet','heart','confetti','ticket','balloon','sun','champagne'], n:['parachute','palm','wave','rocket','crystal'] }
+    index: { hero:{ d:'hatrabbit', n:'hatrabbit' }, keys:['bouquet','wand','crown','pinata','uno','confetti','rabbit','drum','cake','floralarch','gift','butterfly','palette','tree','popcorn','kings','heart','sun','lollipop','rings'], n:['hatrabbit','bouquet','wand','arch','cake','dog','palette','butterfly','gift','crown','confetti','puppet','book','sun','heart','crystal','tree','palm','wave'] },
+    'decoracion-con-globos': { hero:{ d:'bouquet', n:'arch' }, keys:['uno','bubble','column','balloon','confetti','gift','arch','bouquet','cake','moon','floralarch','heart','crown','champagne','soap'], n:['arch','bouquet','column','heart','balloon','uno','gift','confetti','cake','crown','sun','parachute'] },
+    'show-de-magia': { hero:{ d:'hatrabbit', n:'hatrabbit' }, keys:['wand','rabbit','scarf','cards','crystal','cape','glitter','mask','watch','kings','book','confetti'], n:['hatrabbit','wand','cards','rabbit','chest','crystal','confetti','kings','book','bat','ghost'] },
+    'pintacaras-y-globoflexia': { hero:{ d:'dog', n:'dog' }, keys:['palette','paintjar','butterfly','bflower','reel','balloon','lollipop','soap','pinwheel','sun','heart','popcorn'], n:['dog','palette','butterfly','balloon','bouquet','heart','lollipop','sun','confetti','popcorn','arch'] },
+    'animacion-infantil': { hero:{ d:'pinata', n:'rocket' }, keys:['pinata','clubs','drum','kite','pinwheel','confetti','cupcake','popcorn','soap','gift','cake','balloon','dog','sun','uno'], n:['rocket','cake','confetti','dog','sun','popcorn','bouquet','lollipop','gift','crown','dice','uno'] },
+    'titeres-y-cuentacuentos': { hero:{ d:'marionette', n:'puppet' }, keys:['puppet','marionette','stage','book','mask','cape','wand','butterfly','rabbit','heart','glitter'], n:['puppet','book','wand','butterfly','rabbit','chest','heart','crown','witch','bat','ghost','crystal'] },
+    'navidad-y-personajes': { hero:{ d:'santa', n:'santa' }, keys:['tree','bell','kings','snow','gift','heart','confetti'], n:['santa','tree','bell','kings','snow','reindeer','camel','poinsettia','gift','heart','confetti'] },
+    'empresas-e-inauguraciones': { hero:{ d:'scissors', n:'scissors' }, keys:['ticket','champagne','scissors','confetti','crown','uno','envelope','rosette','kings','rings','balloon','bouquet'], n:['scissors','crown','confetti','arch','uno','rings','gift','cake','kings','bell','bouquet'] },
+    'sobre-ovidio': { hero:{ d:'heart', n:'rabbit' }, keys:['book','heart','rosette','watch','wand','rabbit','sun','envelope','butterfly','crystal'], n:['rabbit','book','heart','wand','sun','butterfly','crystal','puppet','rings','palm'] },
+    contacto: { hero:{ d:'envelope', n:'heart' }, keys:['envelope','bouquet','heart','confetti','ticket','balloon','sun','champagne'], n:['heart','bouquet','gift','confetti','sun','wand','palm','wave','crystal'] }
   };
 
   const slug = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') || 'index';
   const cfg = PAGES[slug] || PAGES.index;
-  const keys = (SET === 'neon' ? cfg.n : cfg.keys).filter(k => FILES[k]);
+  const heroKey = cfg.hero[SET === 'neon' ? 'n' : 'd'];
+  const keys = (SET === 'neon' ? cfg.n : cfg.keys).filter(k => FILES[k] && k !== heroKey);
   // para que no se repitan seguidas: en neón solo se rellena con piezas genéricas (nada de brujas en una fiesta de cumpleaños)
-  const POOL = SET === 'neon' ? ['crystal','rocket','parachute','dice','uno','popcorn','lollipop','kings','scissors','baby','chalice','rings','scarf'] : Object.keys(FILES);
-  POOL.forEach(k => { if (FILES[k] && !keys.includes(k)) keys.push(k); });
+  const POOL = SET === 'neon' ? ['confetti','crown','gift','heart','sun','cake','bouquet','balloon','crystal','rocket','uno','popcorn','lollipop','dice'] : Object.keys(FILES);
+  POOL.forEach(k => { if (FILES[k] && k !== heroKey && !keys.includes(k)) keys.push(k); });
   if (!keys.length) return;
 
   // medidas según pantalla
@@ -110,7 +114,7 @@
     if (getComputedStyle(sec).position === 'static') sec.style.position = 'relative';
     sec.classList.add('dc-host');
     const id = sec.id, cl = [...sec.classList];
-    const text = BYID[id] || BYCLS[cl.find(c => BYCLS[c])] || GENERIC[si % GENERIC.length];
+    const text = (id === 'enfoque' && slug !== 'decoracion-con-globos' ? null : BYID[id]) || BYCLS[cl.find(c => BYCLS[c])] || GENERIC[si % GENERIC.length];
     const side = si % 2 === 0 ? 'dl' : 'dr', opp = side === 'dl' ? 'dr' : 'dl';
     const pres = build('dc-pres', keys[ki++ % keys.length], side, text, EXTRA.slice(si % 3, si % 3 + 3));
     sec.prepend(pres.wrap);
