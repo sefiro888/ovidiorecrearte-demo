@@ -15,7 +15,10 @@
       crown:'corona-cumple', confetti:'confeti', lollipop:'piruleta', popcorn:'palomitas', chalice:'caliz', rings:'anillos', baby:'chupete-sonajero',
       scissors:'tijera-lazo', santa:'gorro-noel', tree:'arbol-navidad', bell:'campana', kings:'corona-reyes', snow:'copo-nieve', pumpkin:'calabaza',
       ghost:'fantasma', heart:'corazon-globo', sun:'sol-gafas', column:'columna-globos', uno:'numero-uno', bubble:'globo-burbuja', arch:'arco-globos',
-      bouquet:'ramo-globos', balloon:'globo-morado' },
+      bouquet:'ramo-globos', balloon:'globo-morado',
+      clubs:'malabares', marionette:'marioneta', cape:'capa', glitter:'purpurina', drum:'tambor', envelope:'sobre', bflower:'flor-globo', pinwheel:'molinillo',
+      rosette:'escarapela', floralarch:'arco-flores', champagne:'copa', cupcake:'cupcake', pinata:'pinata', kite:'cometa', moon:'luna-globo', soap:'pompas',
+      mask:'antifaz', watch:'reloj', ticket:'entrada', stage:'teatrillo', reel:'globos-largos', paintjar:'pintura' },
     neon: { rocket:'cohete', dice:'dado', scarf:'panuelo', crystal:'bola-cristal', parachute:'paracaidas', bucket:'cubo-pala', popcorn:'palomitas',
       lollipop:'piruleta', baby:'chupete-sonajero', chalice:'caliz', rings:'anillos', uno:'numero-uno', scissors:'tijera-lazo', witch:'bruja',
       bat:'murcielago', ghost:'fantasma', tree:'arbol-navidad', bell:'campana', kings:'corona-reyes', camel:'camello', reindeer:'reno',
@@ -24,7 +27,7 @@
 
   const ANIM = { balloon:'dc-sway', bouquet:'dc-sway', bubble:'dc-sway', uno:'dc-sway', heart:'dc-sway', parachute:'dc-sway', column:'dc-sway', arch:'dc-float',
     rabbit:'dc-bob', hatrabbit:'dc-bob', puppet:'dc-bob', dog:'dc-bob', ghost:'dc-bob', santa:'dc-bob', sun:'dc-spin', snow:'dc-spin', dice:'dc-spin',
-    rocket:'dc-wiggle', bell:'dc-wiggle', wand:'dc-wiggle', scissors:'dc-wiggle', crystal:'dc-pulse', tree:'dc-pulse', butterfly:'dc-pulse', bat:'dc-float' };
+    rocket:'dc-wiggle', clubs:'dc-wiggle', drum:'dc-wiggle', marionette:'dc-sway', kite:'dc-sway', moon:'dc-sway', pinwheel:'dc-spin', bflower:'dc-pulse', glitter:'dc-pulse', pinata:'dc-sway', soap:'dc-float', bell:'dc-wiggle', wand:'dc-wiggle', scissors:'dc-wiggle', crystal:'dc-pulse', tree:'dc-pulse', butterfly:'dc-pulse', bat:'dc-float' };
 
   // lo que dice cada presentadora al llegar a su sección
   const BYID = { enfoque:'No son globos: <em>¡son ambientes!</em>', incluye:'¡Todo esto <em>va incluido</em>!', galeria:'Mira <em>cómo quedan</em>…',
@@ -36,19 +39,19 @@
   const EXTRA = ['¡Hola! ¿<em>Jugamos</em>?', '¡Vamos a <em>celebrarlo</em>!', '¡Pídenos <em>tu idea</em>!', '¡Eso es <em>magia</em>!', '¡Qué <em>fiesta</em> más buena!'];
   const HERO = { hatrabbit:'¡Abracadabra!', bouquet:'¡Que suban <em>los globos</em>!', dog:'¡Guau… <em>de globo</em>!', puppet:'¡Hola, <em>hola niños</em>!', santa:'¡Jo, jo, <em>jo</em>!',
     scissors:'¡Inauguramos!', crystal:'Veo… <em>¡una fiesta!</em>', uno:'¡Hoy es <em>tu día</em>!', gift:'¡<em>Sorpresa</em>!', tree:'¡Feliz <em>Navidad</em>!', parachute:'¡Llega <em>la fiesta</em>!',
-    rocket:'¡3, 2, 1… <em>fiesta</em>!', witch:'¡Hola, <em>hola</em>!', heart:'Con mucho <em>cariño</em>' };
+    rocket:'¡3, 2, 1… <em>fiesta</em>!', witch:'¡Hola, <em>hola</em>!', heart:'Con mucho <em>cariño</em>', pinata:'¡A <em>por los caramelos</em>!', marionette:'¡Mira, <em>sin manos</em>!', envelope:'Te escribo <em>hoy mismo</em>' };
 
   const PAGES = {
-    index: { hero:{ d:'hatrabbit', n:'crystal' }, keys:['bouquet','wand','crown','rocket','uno','confetti','rabbit','dice','cake','parachute','gift','butterfly','palette','tree','popcorn','kings','heart','sun','lollipop','rings'], n:['crystal','rocket','dice','parachute','uno','popcorn','lollipop','kings','tree','palm','wave','bell','baby','rings','scissors','bucket','scarf'] },
-    'decoracion-con-globos': { hero:{ d:'bouquet', n:'uno' }, keys:['uno','bubble','column','balloon','confetti','gift','arch','bouquet','cake','parachute','heart','crown'], n:['uno','parachute','rocket','popcorn','lollipop','baby','rings','scissors','kings','bell'] },
-    'show-de-magia': { hero:{ d:'hatrabbit', n:'crystal' }, keys:['wand','rabbit','scarf','cards','crystal','confetti','kings','book','dice','rocket'], n:['crystal','dice','scarf','rocket','bat','witch','kings','ghost','parachute'] },
-    'pintacaras-y-globoflexia': { hero:{ d:'dog', n:'parachute' }, keys:['palette','butterfly','balloon','lollipop','bouquet','confetti','sun','heart','popcorn'], n:['parachute','lollipop','bucket','popcorn','rocket','baby','uno','crystal'] },
-    'animacion-infantil': { hero:{ d:'bouquet', n:'rocket' }, keys:['confetti','lollipop','popcorn','gift','cake','balloon','dog','sun','uno'], n:['rocket','parachute','popcorn','lollipop','bucket','uno','dice','baby'] },
-    'titeres-y-cuentacuentos': { hero:{ d:'puppet', n:'witch' }, keys:['book','confetti','crown','wand','butterfly','ghost','rabbit','heart'], n:['witch','bat','ghost','crystal','kings','dice','scarf','rocket'] },
+    index: { hero:{ d:'hatrabbit', n:'crystal' }, keys:['bouquet','wand','crown','pinata','uno','confetti','rabbit','drum','cake','floralarch','gift','butterfly','palette','tree','popcorn','kings','heart','sun','lollipop','rings'], n:['crystal','rocket','dice','parachute','uno','popcorn','lollipop','kings','tree','palm','wave','bell','baby','rings','scissors','bucket','scarf'] },
+    'decoracion-con-globos': { hero:{ d:'bouquet', n:'uno' }, keys:['uno','bubble','column','balloon','confetti','gift','arch','bouquet','cake','moon','floralarch','heart','crown','champagne','soap'], n:['uno','parachute','rocket','popcorn','lollipop','baby','rings','scissors','kings','bell'] },
+    'show-de-magia': { hero:{ d:'hatrabbit', n:'crystal' }, keys:['wand','rabbit','scarf','cards','crystal','cape','glitter','mask','watch','kings','book','confetti'], n:['crystal','dice','scarf','rocket','bat','witch','kings','ghost','parachute'] },
+    'pintacaras-y-globoflexia': { hero:{ d:'dog', n:'parachute' }, keys:['palette','paintjar','butterfly','bflower','reel','balloon','lollipop','soap','pinwheel','sun','heart','popcorn'], n:['parachute','lollipop','bucket','popcorn','rocket','baby','uno','crystal'] },
+    'animacion-infantil': { hero:{ d:'pinata', n:'rocket' }, keys:['pinata','clubs','drum','kite','pinwheel','confetti','cupcake','popcorn','soap','gift','cake','balloon','dog','sun','uno'], n:['rocket','parachute','popcorn','lollipop','bucket','uno','dice','baby'] },
+    'titeres-y-cuentacuentos': { hero:{ d:'marionette', n:'witch' }, keys:['puppet','marionette','stage','book','mask','cape','wand','butterfly','rabbit','heart','glitter'], n:['witch','bat','ghost','crystal','kings','dice','scarf','rocket'] },
     'navidad-y-personajes': { hero:{ d:'santa', n:'tree' }, keys:['tree','bell','kings','snow','gift','heart','confetti'], n:['tree','bell','kings','camel','reindeer','poinsettia','rocket','parachute'] },
-    'empresas-e-inauguraciones': { hero:{ d:'scissors', n:'scissors' }, keys:['uno','confetti','crown','balloon','gift','bouquet','kings','rings'], n:['scissors','rocket','kings','uno','parachute','rings','bell','crystal'] },
-    'sobre-ovidio': { hero:{ d:'heart', n:'crystal' }, keys:['book','heart','wand','rabbit','sun','butterfly','crystal'], n:['crystal','palm','wave','rings','baby','kings','rocket'] },
-    contacto: { hero:{ d:'gift', n:'parachute' }, keys:['bouquet','confetti','heart','balloon','sun'], n:['parachute','palm','wave','rocket','crystal'] }
+    'empresas-e-inauguraciones': { hero:{ d:'scissors', n:'scissors' }, keys:['ticket','champagne','scissors','confetti','crown','uno','envelope','rosette','kings','rings','balloon','bouquet'], n:['scissors','rocket','kings','uno','parachute','rings','bell','crystal'] },
+    'sobre-ovidio': { hero:{ d:'heart', n:'crystal' }, keys:['book','heart','rosette','watch','wand','rabbit','sun','envelope','butterfly','crystal'], n:['crystal','palm','wave','rings','baby','kings','rocket'] },
+    contacto: { hero:{ d:'envelope', n:'parachute' }, keys:['envelope','bouquet','heart','confetti','ticket','balloon','sun','champagne'], n:['parachute','palm','wave','rocket','crystal'] }
   };
 
   const slug = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') || 'index';
@@ -151,15 +154,22 @@
       const index = hero.classList.contains('hero-cine');
       let h = index ? Math.round(m.H * .85) : m.H;
       if (!index) {
-        // que quepa a la vista: usa el hueco que deja el contenido de la cabecera dentro de la pantalla
-        hero.style.paddingBottom = '';
-        const g = hero.querySelector('.hs-grid') || hero, bottom = g.getBoundingClientRect().bottom - hero.getBoundingClientRect().top;
-        h = Math.max(150, Math.min(m.H, Math.round(innerHeight - bottom - 56)));
+        // el personaje queda siempre a la vista: justo debajo del contenido de la cabecera, o al pie de la pantalla si hay sitio
+        hero.style.paddingBottom = ''; hero.style.paddingTop = innerWidth >= 1100 ? '122px' : '';
+        h = Math.max(150, Math.min(m.H, 260));
+        const g = hero.querySelector('.hs-grid') || hero;
+        const gridBottom = () => g.getBoundingClientRect().bottom - hero.getBoundingClientRect().top;
+        const pb0 = parseFloat(getComputedStyle(hero).paddingBottom), need = h + 46;
+        if (pb0 < need) hero.style.paddingBottom = need + 'px';
+        const gb = gridBottom(), top = Math.max(gb + 14, innerHeight - h - 24);
+        heroObj.wrap.style.setProperty('--dh', h + 'px');
+        heroObj.wrap.style.top = Math.round(top) + 'px'; heroObj.wrap.style.bottom = 'auto';
+        const hh = hero.getBoundingClientRect().height, short = top + h + 20 - hh;
+        if (short > 0) hero.style.paddingBottom = (parseFloat(getComputedStyle(hero).paddingBottom) + short) + 'px';
+        return;
       }
       heroObj.wrap.style.setProperty('--dh', h + 'px');
-      if (!index) hero.style.paddingTop = innerWidth >= 1100 ? '122px' : '';
-      if (index) heroObj.wrap.style.setProperty('--topy', '22%');
-      else { const pb = parseFloat(getComputedStyle(hero).paddingBottom), need = h + 16 + 30; if (pb < need) hero.style.paddingBottom = need + 'px'; heroObj.wrap.style.setProperty('--bot', '16px'); }
+      heroObj.wrap.style.setProperty('--topy', '22%');
     }
   };
   layout(); let rt, lastW = innerWidth;
@@ -168,12 +178,12 @@
   // aparecen al verse
   const io = new IntersectionObserver(es => es.forEach(e => {
     const a = actors.find(x => x.wrap === e.target); if (!a) return;
-    if (e.isIntersecting && !a.act.classList.contains('on')) {
+    if ((a.kind === 'hero' ? e.isIntersecting : e.intersectionRatio >= .35) && !a.act.classList.contains('on')) {
       a.act.style.setProperty('--dl', a.delay + 's'); a.act.classList.add('on');
       setTimeout(() => { burst(a.act, 8); if (a.bub) a.bub.classList.add('v'); }, (a.delay + .75) * 1000);
     }
     a.on = e.isIntersecting;
-  }), { threshold: .35 });
+  }), { threshold: [0, .35] });
   actors.forEach(a => io.observe(a.wrap));
 
   const touch = matchMedia('(pointer:coarse)').matches;
