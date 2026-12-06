@@ -54,7 +54,9 @@
   const slug = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') || 'index';
   const cfg = PAGES[slug] || PAGES.index;
   const keys = (SET === 'neon' ? cfg.n : cfg.keys).filter(k => FILES[k]);
-  Object.keys(FILES).forEach(k => { if (!keys.includes(k)) keys.push(k); });   // para que no se repitan seguidas
+  // para que no se repitan seguidas: en neón solo se rellena con piezas genéricas (nada de brujas en una fiesta de cumpleaños)
+  const POOL = SET === 'neon' ? ['crystal','rocket','parachute','dice','uno','popcorn','lollipop','kings','scissors','baby','chalice','rings','scarf'] : Object.keys(FILES);
+  POOL.forEach(k => { if (FILES[k] && !keys.includes(k)) keys.push(k); });
   if (!keys.length) return;
 
   // medidas según pantalla

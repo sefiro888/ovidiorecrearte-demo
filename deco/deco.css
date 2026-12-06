@@ -52,7 +52,6 @@ html,body{overscroll-behavior-y:none}
 
 /* iconos: las ilustraciones sustituyen a los dibujos de línea */
 .mi-img{width:1.55em;height:1.55em;max-width:none;object-fit:contain;stroke:none;fill:none;animation:none!important;filter:drop-shadow(0 4px 5px rgba(22,14,28,.28));transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
-.dc-neon .mi-img{filter:drop-shadow(0 0 7px rgba(190,100,255,.6))}
 .mg-ico:has(.mi-img),.bt-ico:has(.mi-img){background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
 .mg-ico .mi-img{width:34px;height:34px}.bt-ico .mi-img{width:46px;height:46px}
 a:hover .mi-img,li:hover .mi-img,.opc-in:hover .mi-img{transform:translateY(-4px) rotate(-8deg) scale(1.14)}
