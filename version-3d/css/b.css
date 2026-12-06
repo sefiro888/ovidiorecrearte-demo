@@ -824,3 +824,16 @@ body.con-menu{overflow:hidden}
 .cine figcaption b{font:600 clamp(20px,2.8vw,38px)/1.1 "Fraunces",Georgia,serif}
 .cine figcaption span{font-size:clamp(13px,1.2vw,16px);opacity:.88;max-width:46ch}
 @media (max-width:700px){.cine{aspect-ratio:4/5}}
+
+/* ===== Móvil y tablet: lo justo para que el scroll vaya fluido ===== */
+@media (max-width:900px),(pointer:coarse){
+  .aurora i{animation:none;filter:blur(40px);mix-blend-mode:normal;opacity:.35}
+  .grano{display:none}
+  .flot{animation:none;backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(40,28,52,.72)}
+  .hd,.mega,.subnav-in,.prop,.pill,.btn-glass,.tp-puntos,.bt-ico,.bt-precio,.wa-flot{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .hd{background:rgba(22,14,28,.94)}
+  .subnav-in{background:rgba(255,255,255,.96)}
+  .prop{background:rgba(40,28,52,.6)}
+  .r{transform:translateY(16px);transition:opacity .45s ease-out,transform .5s ease-out;transition-delay:calc(var(--i,0)*.04s)}
+  .mani-txt .w{color:var(--texto);transition:none}
+}

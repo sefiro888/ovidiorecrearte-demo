@@ -110,7 +110,10 @@
   const actors = [];
   let ki = 0;
 
+  // versión definitiva: sin presentadoras flotantes por las secciones (pesaban y hacían rebotar el scroll)
+  const SOLO_CABECERA = true;
   secs.forEach((sec, si) => {
+    if (SOLO_CABECERA) return;
     if (getComputedStyle(sec).position === 'static') sec.style.position = 'relative';
     sec.classList.add('dc-host');
     const id = sec.id, cl = [...sec.classList];
@@ -135,7 +138,7 @@
     const key = cfg.hero[SET === 'neon' ? 'n' : 'd'];
     if (FILES[key]) {
       const index = hero.classList.contains('hero-cine');
-      if (!index) {   // la cabecera de la portada va limpia, sin personaje
+      if (!index && innerWidth >= 1000) {   // un solo personaje, solo en ordenador; portada y móvil van limpios
         heroObj = build('dc-prota', key, 'dr', HERO[key] || '¡Hola!', EXTRA);
         heroObj.wrap.classList.add(index ? 'ft' : 'fl'); hero.appendChild(heroObj.wrap);
         if (getComputedStyle(hero).position === 'static') hero.style.position = 'relative';
@@ -185,7 +188,6 @@
   const relay = () => { clearTimeout(rt); rt = setTimeout(layout, 120); };
   addEventListener('load', relay);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(relay);
-  if (window.ResizeObserver) { const ro = new ResizeObserver(relay); const g0 = document.querySelector('.hs-grid'); if (g0) ro.observe(g0); secs.forEach(s => ro.observe(s)); }
   addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(layout, 150); });
 
   // aparecen al verse

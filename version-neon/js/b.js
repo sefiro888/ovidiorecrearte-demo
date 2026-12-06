@@ -221,7 +221,8 @@
   // 9. Efectos ligados al scroll: lectura, paralaje, proceso, horizontal
   // -------------------------------------------------------------------------
   const leer = $$('[data-leer]').map(p => ({ p, w: $$('.w', p) }));
-  const par = quieto ? [] : $$('[data-par]');
+  const ligero = matchMedia('(pointer:coarse), (max-width:900px)').matches;   // móvil/tablet: sin paralaje ni lectura palabra a palabra
+  const par = quieto || ligero ? [] : $$('[data-par]');
   const procesos = $$('[data-proceso]').map(o => ({ o, fill: $('[data-pr-fill]', o), pasos: $$('[data-paso-vis]', o) }));
   const hz = $('[data-hz]'), hzPista = $('[data-hz-pista]'), hzBarra = $('[data-hz-barra]');
   let hzActivo = false;
@@ -238,7 +239,7 @@
       const r = p.getBoundingClientRect();
       const prog = Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .35)));
       const n = Math.round(prog * w.length);
-      w.forEach((x, k) => x.classList.toggle('on', k < n || quieto));
+      w.forEach((x, k) => x.classList.toggle('on', k < n || quieto || ligero));
     });
     par.forEach(el => {
       const r = el.getBoundingClientRect();
