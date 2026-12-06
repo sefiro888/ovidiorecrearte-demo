@@ -58,13 +58,16 @@
   // 2. Cabecera: se esconde al bajar y vuelve al subir
   // -------------------------------------------------------------------------
   const hd = $('[data-hd]'), waF = $('[data-wa-flot]');
-  let ultimo = 0;
+  let ultimo = 0, acum = 0;
   const alScroll = () => {
     const y = scrollY;
     hd.classList.toggle('bajo', y > 40);
     const abierto = document.body.classList.contains('con-menu') || $('[data-mega]')?.classList.contains('abierto');
-    hd.classList.toggle('oculta', y > 500 && y > ultimo + 4 && !abierto);
-    if (y < ultimo - 4 || y < 500) hd.classList.remove('oculta');
+    // histéresis: hacen falta 14 px seguidos en una dirección (evita parpadeos con la inercia y el rebote del móvil)
+    if (y < 0 || y > document.documentElement.scrollHeight - innerHeight) { ultimo = y; return; }
+    acum = (y - ultimo) * acum >= 0 ? acum + (y - ultimo) : (y - ultimo);
+    if (acum > 14 && y > 500 && !abierto) hd.classList.add('oculta');
+    if (acum < -14 || y < 500) hd.classList.remove('oculta');
     ultimo = y;
     if (waF) waF.classList.toggle('ver', y > innerHeight * .7);
   };

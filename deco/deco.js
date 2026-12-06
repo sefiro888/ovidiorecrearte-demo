@@ -29,7 +29,7 @@
   }[SET];
 
   const ANIM = { balloon:'dc-sway', bouquet:'dc-sway', bubble:'dc-sway', uno:'dc-sway', heart:'dc-sway', parachute:'dc-sway', column:'dc-sway', arch:'dc-float',
-    rabbit:'dc-bob', hatrabbit:'dc-bob', puppet:'dc-bob', dog:'dc-bob', ghost:'dc-bob', santa:'dc-bob', sun:'dc-spin', snow:'dc-spin', dice:'dc-spin',
+    rabbit:'dc-bob', hatrabbit:'dc-bob', puppet:'dc-bob', dog:'dc-bob', ghost:'dc-bob', santa:'dc-bob', sun:'dc-spin', snow:'dc-spin', dice:'dc-wiggle',
     rocket:'dc-wiggle', clubs:'dc-wiggle', drum:'dc-wiggle', marionette:'dc-sway', kite:'dc-sway', moon:'dc-sway', pinwheel:'dc-spin', bflower:'dc-pulse', glitter:'dc-pulse', pinata:'dc-sway', soap:'dc-float', bell:'dc-wiggle', wand:'dc-wiggle', scissors:'dc-wiggle', crystal:'dc-pulse', tree:'dc-pulse', butterfly:'dc-pulse', bat:'dc-float', arch:'dc-float', cake:'dc-bob', rabbit:'dc-bob', cards:'dc-wiggle', sun:'dc-spin', snow:'dc-spin', heart:'dc-sway', puppet:'dc-bob', dog:'dc-bob', book:'dc-pulse', chest:'dc-wiggle' };
 
   // lo que dice cada presentadora al llegar a su sección
@@ -94,7 +94,7 @@
   const build = (cls, key, side, text, extra) => {
     const wrap = document.createElement('div'); wrap.className = cls + ' ' + side; wrap.setAttribute('aria-hidden', 'true');
     const act = document.createElement('div'); act.className = 'dc-act';
-    act.style.setProperty('--an', ANIM[key] || 'dc-float'); act.style.setProperty('--dur', (5 + Math.random() * 3.5).toFixed(1) + 's');
+    act.style.setProperty('--an', ANIM[key] || 'dc-float'); if (ANIM[key] === 'dc-spin') act.style.setProperty('--org', '50% 50%'); act.style.setProperty('--dur', (5 + Math.random() * 3.5).toFixed(1) + 's');
     const p = document.createElement('div'); p.className = 'dc-p'; p.appendChild(mkImg(key)); act.appendChild(p); wrap.appendChild(act);
     let bub = null;
     if (text) {
@@ -162,10 +162,14 @@
         hero.style.paddingBottom = ''; hero.style.paddingTop = innerWidth >= 1100 ? '122px' : '';
         h = Math.max(150, Math.min(m.H, 260));
         const g = hero.querySelector('.hs-grid') || hero;
-        const gridBottom = () => g.getBoundingClientRect().bottom - hero.getBoundingClientRect().top;
+        const gridBottom = () => {   // lo más bajo de todo el contenido de la cabecera (incluidas las etiquetas flotantes)
+          const t0 = hero.getBoundingClientRect().top; let m = 0;
+          (hero.querySelector('.hs-grid') || hero).querySelectorAll('*').forEach(e => { if (e.closest('.dc-prota') || e.closest('.dc-pres')) return; const cs = getComputedStyle(e); if (cs.display === 'none' || cs.position === 'fixed') return;
+            const r = e.getBoundingClientRect(); if (r.height > 0 && r.width > 0 && r.height < 2000) m = Math.max(m, r.bottom - t0); });
+          return m; };
         const pb0 = parseFloat(getComputedStyle(hero).paddingBottom), need = h + 46;
         if (pb0 < need) hero.style.paddingBottom = need + 'px';
-        const gb = gridBottom(), top = Math.max(gb + 14, innerHeight - h - 24);
+        const gb = gridBottom(), top = Math.max(gb + 84, innerHeight - h - 24);
         heroObj.wrap.style.setProperty('--dh', h + 'px');
         heroObj.wrap.style.top = Math.round(top) + 'px'; heroObj.wrap.style.bottom = 'auto';
         const hh = hero.getBoundingClientRect().height, short = top + h + 20 - hh;
@@ -177,6 +181,11 @@
     }
   };
   layout(); let rt, lastW = innerWidth;
+  // las imágenes, los vídeos y las fuentes cambian las alturas después: se recoloca todo cuando acaban de cargar
+  const relay = () => { clearTimeout(rt); rt = setTimeout(layout, 120); };
+  addEventListener('load', relay);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(relay);
+  if (window.ResizeObserver) { const ro = new ResizeObserver(relay); const g0 = document.querySelector('.hs-grid'); if (g0) ro.observe(g0); secs.forEach(s => ro.observe(s)); }
   addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(layout, 150); });
 
   // aparecen al verse
