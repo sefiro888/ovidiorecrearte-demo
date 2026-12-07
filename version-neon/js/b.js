@@ -59,6 +59,8 @@
   // -------------------------------------------------------------------------
   const hd = $('[data-hd]'), waF = $('[data-wa-flot]');
   let ultimo = 0, acum = 0;
+  let waCerrado = false; try { waCerrado = sessionStorage.getItem('wa-x') === '1'; } catch (e) {}
+  $('[data-wa-x]')?.addEventListener('click', () => { waCerrado = true; waF.classList.remove('ver'); try { sessionStorage.setItem('wa-x', '1'); } catch (e) {} });
   const alScroll = () => {
     const y = scrollY;
     hd.classList.toggle('bajo', y > 40);
@@ -69,7 +71,7 @@
     if (acum > 14 && y > 500 && !abierto) hd.classList.add('oculta');
     if (acum < -14 || y < 500) hd.classList.remove('oculta');
     ultimo = y;
-    if (waF) waF.classList.toggle('ver', y > innerHeight * .7);
+    if (waF && !waCerrado) { if (y > 380) { if (waF.hidden) { waF.hidden = false; void waF.offsetWidth; } waF.classList.add('ver'); } else if (y < 120) waF.classList.remove('ver'); }
   };
   addEventListener('scroll', alScroll, { passive: true }); alScroll();
 
