@@ -1,108 +1,99 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Menú móvil · 3 opciones · Ovidio RecreArte</title>
+<title>Menú móvil · 3 variantes · Ovidio RecreArte</title>
 <style>
-:root{--noche:#160e1c;--oro:#e2b24e;--oro2:#f4d488;--grad:linear-gradient(100deg,#8b45c0,#d0569b 50%,#f8a838);--serif:Georgia,"Times New Roman",serif}
+:root{--noche:#160e1c;--oro:#e2b24e;--oro2:#f4d488;--serif:Georgia,"Times New Roman",serif}
 *{box-sizing:border-box;margin:0}
 body{font-family:system-ui,Segoe UI,Arial,sans-serif;background:#efe9f4;color:#251b2b;padding:28px 16px 60px}
 h1{font:600 26px var(--serif);text-align:center;margin-bottom:6px}
 .sub{text-align:center;color:#6b5e74;margin-bottom:26px;font-size:15px}
 .fila{display:flex;gap:34px;justify-content:center;flex-wrap:wrap}
 .op{display:grid;gap:12px;justify-items:center}
-.op h2{font:600 17px var(--serif)} .op p{font-size:13px;color:#6b5e74;max-width:330px;text-align:center}
-.tel{position:relative;width:340px;height:680px;border-radius:38px;border:9px solid #1d1224;background:var(--noche);overflow:hidden;box-shadow:0 30px 60px -24px rgba(22,14,28,.6)}
-.pag{position:absolute;inset:0;background:linear-gradient(180deg,#3a1f55,#160e1c 55%);color:#fff;padding:90px 22px}
-.pag h3{font:400 38px/1.05 var(--serif)} .pag h3 em{color:var(--oro2)} .pag span{display:block;margin-top:14px;color:rgba(255,255,255,.7);font-size:15px;line-height:1.4}
-.bar{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:12px 14px 12px 18px;height:62px;background:linear-gradient(180deg,rgba(22,14,28,.8),rgba(22,14,28,.2));color:#fff}
-.logo{font:italic 600 18px var(--serif);color:var(--oro2)} .logo b{font-style:normal;font-size:11px;letter-spacing:.2em;color:#fff;display:block}
-.burger{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(226,178,78,.7);background:none;position:relative;cursor:pointer}
-.burger i{position:absolute;left:12px;height:2px;border-radius:2px;background:var(--oro);transition:.4s}
-.burger i:nth-child(1){top:16px;right:12px}.burger i:nth-child(2){top:25px;right:18px}
-.abierto .burger{background:var(--oro)}.abierto .burger i{background:var(--noche)}
-.abierto .burger i:nth-child(1){top:20px;transform:rotate(45deg)}.abierto .burger i:nth-child(2){top:20px;right:12px;transform:rotate(-45deg)}
-.ov{position:absolute;inset:0;z-index:4;background:var(--noche);color:#fff;padding:78px 0 20px;display:flex;flex-direction:column;clip-path:circle(0 at 92% 7%);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
-.abierto .ov{clip-path:circle(150% at 92% 7%)}
-.aur{position:absolute;inset:0;background:radial-gradient(60% 40% at 80% 10%,rgba(139,69,192,.55),transparent),radial-gradient(60% 40% at 10% 90%,rgba(248,168,56,.28),transparent);pointer-events:none}
-.ov>*{position:relative}
-.kick{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--oro2);padding:0 22px}
-/* ---- OPCIÓN 1 · carrusel ---- */
-.o1 .tit{font:400 34px/1.05 var(--serif);padding:8px 22px 16px}.o1 .tit em{color:var(--oro2)}
-.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 22px 14px;scrollbar-width:none}
-.car::-webkit-scrollbar{display:none}
-.tar{flex:0 0 205px;height:290px;border-radius:22px;overflow:hidden;position:relative;scroll-snap-align:start;color:#fff;text-decoration:none;opacity:0;transform:translateX(40px);transition:opacity .5s,transform .7s cubic-bezier(.34,1.56,.64,1)}
-.abierto .tar{opacity:1;transform:none}
-.tar img{width:100%;height:100%;object-fit:cover}
-.tar::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(22,14,28,.92))}
-.tar b{position:absolute;left:14px;right:14px;bottom:38px;z-index:1;font:400 22px/1.1 var(--serif)}
-.tar small{position:absolute;left:14px;bottom:14px;z-index:1;font-size:12.5px;color:var(--oro2)}
-.tar .ic{position:absolute;top:10px;right:10px;z-index:1;width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.2);display:grid;place-items:center;backdrop-filter:blur(6px)}
-.tar .ic img{width:34px;height:34px;object-fit:contain}
-.pun{display:flex;gap:6px;justify-content:center;margin:2px 0 14px}.pun i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3)}.pun i.on{width:20px;border-radius:3px;background:var(--oro)}
-.fil{display:flex;gap:8px;padding:0 22px;margin-top:auto}
-.fil a,.fil1 a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:13px 8px;border-radius:999px;color:#fff;text-decoration:none;font-weight:600;font-size:14px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
-.fil a.oro{background:var(--oro);color:var(--noche);box-shadow:none}.fil a.wa{background:#25D366;color:#fff;box-shadow:none}
-/* ---- OPCIÓN 2 · barra inferior ---- */
-.o2 .pag{padding-bottom:110px}
-.dock{position:absolute;left:12px;right:12px;bottom:12px;z-index:6;height:68px;border-radius:24px;background:rgba(34,22,44,.96);box-shadow:0 14px 30px -10px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.12);display:flex;align-items:center;justify-content:space-around}
-.dock button,.dock a{flex:1;display:grid;place-items:center;gap:2px;background:none;border:0;color:rgba(255,255,255,.75);font:600 11px system-ui;text-decoration:none;cursor:pointer;padding:6px 0}
-.dock img{width:28px;height:28px;object-fit:contain}
-.dock .on{color:var(--oro2)}
-.dock .wa{flex:0 0 58px;width:58px;height:58px;margin-top:-26px;border-radius:50%;background:#25D366;color:#fff;box-shadow:0 10px 20px -6px rgba(37,211,102,.7),0 0 0 5px #160e1c;font-size:11px}
-.dock .wa svg{width:26px;height:26px}
-.hoja{position:absolute;left:0;right:0;bottom:0;z-index:5;background:#fff;color:#251b2b;border-radius:28px 28px 0 0;padding:16px 16px 96px;transform:translateY(105%);transition:transform .6s cubic-bezier(.34,1.2,.5,1)}
-.hoja.v{transform:none}
-.hoja .asa{width:44px;height:4px;border-radius:2px;background:#d9cfe0;margin:0 auto 12px}
-.hoja h4{font:500 20px var(--serif);margin-bottom:12px;padding:0 4px}
-.rej{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.rej a{display:flex;align-items:center;gap:10px;padding:10px;border-radius:16px;background:#f6f0fa;color:#251b2b;text-decoration:none;font:600 13.5px/1.15 system-ui}
-.rej a img{width:40px;height:40px;object-fit:contain;flex:none}.rej small{display:block;font-weight:400;color:#8b45c0;font-size:11.5px;margin-top:2px}
-/* ---- OPCIÓN 3 · mosaico de ilustraciones ---- */
-.o3 .tit{font:400 28px/1.05 var(--serif);padding:2px 22px 2px}.o3 .tit em{color:var(--oro2)}
-.mos{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;padding:2px 22px 8px}
-.mos a{display:grid;justify-items:center;text-align:center;color:#fff;text-decoration:none;font:500 13px/1.15 var(--serif);opacity:0;transform:scale(.4) translateY(30px);transition:opacity .4s,transform .7s cubic-bezier(.34,1.56,.64,1)}
-.abierto .mos a{opacity:1;transform:none}
-.mos img{width:60px;height:60px;object-fit:contain;filter:drop-shadow(0 10px 8px rgba(0,0,0,.45))}
-.mos small{color:var(--oro2);font:400 11px system-ui}
-.fil1{display:flex;gap:8px;padding:0 22px;margin-top:auto;flex-wrap:wrap}.fil1 a{flex:0 0 100%;justify-content:space-between;padding:10px 18px;border-radius:16px}
-.fil1 a b{font:500 19px var(--serif)} .fil1 a.oro{background:rgba(226,178,78,.16);box-shadow:inset 0 0 0 1px rgba(226,178,78,.55)}
+.op h2{font:600 17px var(--serif)}.op p{font-size:13px;color:#6b5e74;max-width:330px;text-align:center}
+.tel{position:relative;width:350px;height:720px;border-radius:38px;border:9px solid #1d1224;background:var(--noche);overflow:hidden;box-shadow:0 30px 60px -24px rgba(22,14,28,.6)}
+.scr{position:absolute;inset:0;overflow:auto;color:#fff;padding:78px 20px 28px;scrollbar-width:none;background:radial-gradient(70% 30% at 85% 5%,rgba(139,69,192,.5),transparent),radial-gradient(70% 30% at 5% 70%,rgba(248,168,56,.22),transparent),var(--noche)}
+.scr::-webkit-scrollbar{display:none}
+.bar{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:10px 14px 10px 18px;height:62px;background:#160e1c;border-bottom:1px solid rgba(255,255,255,.08)}
+.logo{font:italic 600 18px var(--serif);color:var(--oro2)}.logo b{font-style:normal;font-size:11px;letter-spacing:.2em;color:#fff;display:block}
+.x{width:42px;height:42px;border-radius:50%;background:var(--oro);color:var(--noche);display:grid;place-items:center;font-size:22px}
+.kick{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--oro2);margin-bottom:6px}
+.lis{list-style:none;padding:0;margin:0 0 20px}
+.lis a{display:grid;grid-template-columns:30px 1fr auto;align-items:baseline;gap:8px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.12);color:#fff;text-decoration:none}
+.lis .n{font:italic 300 14px var(--serif);color:#c9a7ec}.lis .t{font:400 24px/1.1 var(--serif);letter-spacing:-.01em}.lis .p{font-size:12.5px;color:rgba(255,255,255,.55)}
+.pila{display:grid;gap:12px}
+a{color:inherit;text-decoration:none}
+.ico{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 8px 8px rgba(0,0,0,.4))}
+
+/* A · tarjetas de color con ilustración */
+.A a.c{position:relative;display:block;min-height:96px;padding:18px 100px 18px 20px;border-radius:22px;overflow:hidden;color:#fff;box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
+.A a.c b{display:block;font:400 28px/1 var(--serif);letter-spacing:-.01em}
+.A a.c small{display:block;margin-top:6px;font-size:13px;opacity:.85;line-height:1.3}
+.A a.c .ico{position:absolute;right:8px;top:50%;margin-top:-44px;width:88px;height:88px;transform:rotate(-8deg)}
+.A .c1{background:linear-gradient(120deg,#8b45c0,#c4559c)}
+.A .c2{background:linear-gradient(120deg,#d0569b,#f8a838)}
+.A .c3{background:linear-gradient(120deg,#e2b24e,#f4d488);color:#251b2b!important}
+.A .c3 small{opacity:.8}
+
+/* B · palabras grandes con acento */
+.B .g{display:flex;align-items:center;justify-content:space-between;padding:16px 4px;border-bottom:1px solid rgba(255,255,255,.18);position:relative}
+.B .g b{font:400 35px/1 var(--serif);letter-spacing:-.02em}
+.B .g em{font:italic 400 14px var(--serif);color:var(--oro2);display:block;margin-top:4px}
+.B .g i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:20px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);color:var(--oro2)}
+.B .g.oro b{background:linear-gradient(100deg,#f4d488,#e2b24e,#ff9ac8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.B .g.oro i{background:var(--oro);color:var(--noche);box-shadow:none;animation:lat 2s infinite}
+@keyframes lat{0%,100%{box-shadow:0 0 0 0 rgba(226,178,78,.55)}50%{box-shadow:0 0 0 9px rgba(226,178,78,0)}}
+.B .cta{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;padding:16px;border-radius:999px;background:#25D366;color:#fff;font-weight:700;font-size:16px}
+.B .cta span{width:9px;height:9px;border-radius:50%;background:#fff;animation:lat2 1.6s infinite}
+@keyframes lat2{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* C · tarjetas con foto */
+.C a.f{position:relative;display:flex;align-items:flex-end;height:118px;border-radius:22px;overflow:hidden;padding:14px 18px;color:#fff;background-size:cover;background-position:center}
+.C a.f::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,14,28,.88),rgba(22,14,28,.25))}
+.C a.f>*{position:relative}
+.C a.f b{display:block;font:400 27px/1 var(--serif)}
+.C a.f small{display:block;font-size:12.5px;color:var(--oro2);margin-top:4px}
+.C a.f .ar{position:absolute;right:16px;top:14px;width:38px;height:38px;border-radius:50%;background:var(--oro);color:var(--noche);display:grid;place-items:center;font-size:18px}
+.C a.f.g{background:linear-gradient(120deg,#8b45c0,#f8a838)}
+.C a.f.g::before{background:none}
+.C .ico{position:absolute;right:12px;bottom:8px;width:52px;height:52px}
+.C .lis .t{font-size:22px}
 </style></head><body>
-<h1>Menú móvil · 3 propuestas radicales</h1>
-<p class="sub">Toca en cada móvil el botón del menú (o la barra de abajo) para probarlo. Dime cuál prefieres.</p>
+<h1>Menú móvil · el de pantalla completa, mejorado</h1>
+<p class="sub">Todo en vertical. Desliza dentro de cada móvil. Cambia solo cómo destacan Celebraciones, Ovidio y Contacto.</p>
 <div class="fila">
 
-<div class="op"><h2>Opción 1 · Carrusel de servicios</h2>
-<div class="tel o1" id="t1"><div class="pag"><h3>Decoración que <em>transforma</em> un espacio</h3><span>Así se ve la página detrás del menú.</span></div>
-<div class="bar"><div class="logo"><b>OVIDIO</b>RecreArte</div><button class="burger" onclick="document.getElementById('t1').classList.toggle('abierto')"><i></i><i></i></button></div>
-<div class="ov"><div class="aur"></div><p class="kick">Nuestros servicios</p><p class="tit">¿Qué vamos a <em>celebrar</em>?</p>
-<div class="car" id="car1"></div><div class="pun" id="pun1"></div>
-<div class="fil"><a href="#">Ovidio</a><a class="oro" href="#">Contacto</a><a class="wa" href="#">WhatsApp</a></div></div></div>
-<p>Todo en horizontal: desliza las tarjetas con foto y precio. Ovidio, Contacto y WhatsApp quedan siempre a un toque, abajo.</p></div>
+<div class="op"><h2>Variante A · Tarjetas de color</h2>
+<div class="tel A"><div class="bar"><div class="logo"><b>OVIDIO</b>RecreArte</div><div class="x">×</div></div>
+<div class="scr"><p class="kick">Servicios</p><ul class="lis" id="lA"></ul>
+<div class="pila">
+<a class="c c1" href="#"><b>Celebraciones</b><small>Cumpleaños, comuniones, bodas…</small><img class="ico" src="deco/3d/regalo.webp" alt=""></a>
+<a class="c c2" href="#"><b>Ovidio</b><small>Conoce al mago detrás de las fiestas</small><img class="ico" src="deco/3d/chistera-conejo.webp" alt=""></a>
+<a class="c c3" href="#"><b>Contacto</b><small>Cuéntanos tu idea y te respondemos hoy</small><img class="ico" src="deco/3d/sobre.webp" alt=""></a>
+</div></div></div>
+<p>Tres tarjetas de color, cada una con su ilustración 3D que se sale por la derecha. Muy visual y alegre.</p></div>
 
-<div class="op"><h2>Opción 2 · Barra inferior + hoja</h2>
-<div class="tel o2" id="t2"><div class="pag"><h3>Decoración que <em>transforma</em> un espacio</h3><span>Así se ve la página con la barra siempre visible abajo, al alcance del pulgar.</span></div>
-<div class="bar"><div class="logo"><b>OVIDIO</b>RecreArte</div></div>
-<div class="hoja" id="h2"><div class="asa"></div><h4>Servicios</h4><div class="rej" id="rej2"></div></div>
-<nav class="dock"><button id="bs" onclick="document.getElementById('h2').classList.toggle('v');this.classList.toggle('on')"><img src="deco/3d/arco-globos.webp" alt="">Servicios</button>
-<a href="#"><img src="deco/3d/regalo.webp" alt="">Celebr.</a>
-<a class="wa" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.1-4.2A8.5 8.5 0 1 1 20.5 12z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2.4-1.8-2.8-2.8l.8-1-1-2z"/></svg>Escribir</a>
-<a href="#"><img src="deco/3d/chistera-conejo.webp" alt="">Ovidio</a>
-<a href="#"><img src="deco/3d/sobre.webp" alt="">Contacto</a></nav></div>
-<p>Sin menú escondido: una barra fija abajo como en una app. Servicios abre una hoja con iconos; WhatsApp es el botón verde central.</p></div>
+<div class="op"><h2>Variante B · Palabras grandes</h2>
+<div class="tel B"><div class="bar"><div class="logo"><b>OVIDIO</b>RecreArte</div><div class="x">×</div></div>
+<div class="scr"><p class="kick">Servicios</p><ul class="lis" id="lB"></ul>
+<a class="g" href="#"><div><b>Celebraciones</b><em>Para cada momento importante</em></div><i>→</i></a>
+<a class="g" href="#"><div><b>Ovidio</b><em>El mago detrás de las fiestas</em></div><i>→</i></a>
+<a class="g oro" href="#"><div><b>Contacto</b><em>Respondemos hoy</em></div><i>→</i></a>
+<a class="cta" href="#"><span></span>Escribir por WhatsApp</a></div></div>
+<p>Palabras enormes en serif, como un cartel. Contacto en degradado dorado con un botón que late, y WhatsApp verde abajo. Más sobrio y elegante.</p></div>
 
-<div class="op"><h2>Opción 3 · Mosaico de ilustraciones</h2>
-<div class="tel o3" id="t3"><div class="pag"><h3>Decoración que <em>transforma</em> un espacio</h3><span>Así se ve la página detrás del menú.</span></div>
-<div class="bar"><div class="logo"><b>OVIDIO</b>RecreArte</div><button class="burger" onclick="document.getElementById('t3').classList.toggle('abierto')"><i></i><i></i></button></div>
-<div class="ov"><div class="aur"></div><p class="kick">Elige tu fiesta</p><p class="tit">Toca el <em>dibujo</em></p>
-<div class="mos" id="mos3"></div>
-<div class="fil1"><a href="#"><b>Ovidio</b><span>Conoce al mago →</span></a><a class="oro" href="#"><b>Contacto</b><span>Pide tu propuesta →</span></a></div></div></div>
-<p>Cada servicio es su ilustración 3D, grande y tocable, en mosaico. Más visual y alegre; Ovidio y Contacto en tarjetas horizontales.</p></div>
+<div class="op"><h2>Variante C · Tarjetas con foto</h2>
+<div class="tel C"><div class="bar"><div class="logo"><b>OVIDIO</b>RecreArte</div><div class="x">×</div></div>
+<div class="scr"><p class="kick">Servicios</p><ul class="lis" id="lC"></ul>
+<div class="pila">
+<a class="f" href="#" style="background-image:url(img/dec-disco-morado.jpg)"><span class="ar">→</span><div><b>Celebraciones</b><small>Cada fiesta, a tu medida</small></div></a>
+<a class="f" href="#" style="background-image:url(img/ani-ovidio-nino.jpg)"><span class="ar">→</span><div><b>Ovidio</b><small>Conoce a quien las hace posibles</small></div></a>
+<a class="f g" href="#"><span class="ar">→</span><div><b>Contacto</b><small>Pide tu propuesta hoy</small></div><img class="ico" src="deco/3d/sobre.webp" alt=""></a>
+</div></div></div>
+<p>Cada entrada es una tarjeta ancha con foto real de fondo (Contacto en degradado). Es la más cercana a una web de eventos premium.</p></div>
 
 </div>
 <script>
-const S=[['Decoración con globos','arco-globos','dec-disco-morado','desde 200 €'],['Show de magia','chistera-conejo','mag-mago-potter','150 €'],['Pintacaras y globoflexia','paleta-pintacaras','pin-ovidio-pintando','70 €'],['Animación infantil','pinata','ani-paracaidas-azul','170 €'],['Títeres y cuentacuentos','marioneta','tit-teatrino','a medida'],['Navidad y personajes','gorro-noel','nav-papa-noel-elfa','a medida'],['Empresas e inauguraciones','tijera-lazo','emp-clinica','a medida']];
-document.getElementById('car1').innerHTML=S.map((s,i)=>`<a class="tar" href="#" style="transition-delay:${.25+i*.07}s"><img src="img/${s[2]}.jpg" alt=""><span class="ic"><img src="deco/3d/${s[1]}.webp" alt=""></span><b>${s[0]}</b><small>${s[3]}</small></a>`).join('');
-document.getElementById('pun1').innerHTML=S.map((s,i)=>`<i class="${i?'':'on'}"></i>`).join('');
-const car=document.getElementById('car1');car.addEventListener('scroll',()=>{const i=Math.round(car.scrollLeft/217);[...document.getElementById('pun1').children].forEach((d,k)=>d.classList.toggle('on',k===i))});
-document.getElementById('rej2').innerHTML=S.map(s=>`<a href="#"><img src="deco/3d/${s[1]}.webp" alt=""><span>${s[0]}<small>${s[3]}</small></span></a>`).join('');
-document.getElementById('mos3').innerHTML=S.map((s,i)=>`<a href="#" style="transition-delay:${.2+i*.07}s"><img src="deco/3d/${s[1]}.webp" alt="">${s[0]}<small>${s[3]}</small></a>`).join('');
+const S=[['Decoración con globos','desde 200 €'],['Show de magia','150 €'],['Pintacaras y globoflexia','70 €'],['Animación infantil','170 €'],['Títeres y cuentacuentos','a medida'],['Navidad y personajes','a medida'],['Empresas e inauguraciones','a medida']];
+const h=S.map((s,i)=>`<li><a href="#"><span class="n">0${i+1}</span><span class="t">${s[0]}</span><span class="p">${s[1]}</span></a></li>`).join('');
+['lA','lB','lC'].forEach(i=>document.getElementById(i).innerHTML=h);
 </script></body></html>
