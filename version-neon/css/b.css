@@ -837,3 +837,17 @@ body.con-menu{overflow:hidden}
   .r{transform:translateY(16px);transition:opacity .45s ease-out,transform .5s ease-out;transition-delay:calc(var(--i,0)*.04s)}
   .mani-txt .w{color:var(--texto);transition:none}
 }
+
+/* ===== Barra de menú en móvil: pegada arriba, limpia, sin cápsula ===== */
+@media (max-width:900px){
+  .hd{top:0;left:0;width:100%;transform:none;border-radius:0;border:0;border-bottom:1px solid rgba(255,255,255,.08);padding:8px 14px 8px 16px;gap:10px;min-height:60px;background:linear-gradient(180deg,rgba(22,14,28,.78),rgba(22,14,28,.35))}
+  .hd.bajo{background:rgba(22,14,28,.96);box-shadow:0 8px 24px -14px rgba(0,0,0,.6)}
+  .hd.oculta{transform:translateY(-110%)}
+  .hd-logo img{height:40px}
+  .hd-burger{width:44px;height:44px;background:transparent;border:1.5px solid rgba(226,178,78,.7)}
+  .hd-burger span{left:12px;right:12px;background:var(--oro)}
+  .hd-burger span:nth-child(1){top:16px}.hd-burger span:nth-child(2){top:25px;right:18px}
+  .hd-burger[aria-expanded=true]{background:var(--oro)}
+  .hd-burger[aria-expanded=true] span{background:var(--noche)}
+  .hd-burger[aria-expanded=true] span:nth-child(1),.hd-burger[aria-expanded=true] span:nth-child(2){top:20px;right:12px}
+}
