@@ -138,7 +138,7 @@
   // 5. Cursor propio con etiqueta ("Descubrir", "Ampliar"…)
   // -------------------------------------------------------------------------
   const cur = $('[data-cursor-el]');
-  if (cur && fino && !quieto) {
+  if (false && cur) {   // cursor propio desactivado: puntero normal
     cur.classList.add('activo');
     let x = -100, y = -100, cx = x, cy = y;
     addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; }, { passive: true });
@@ -157,7 +157,7 @@
   // -------------------------------------------------------------------------
   // 6. Botones magnéticos y tarjetas con inclinación 3D
   // -------------------------------------------------------------------------
-  if (fino && !quieto) {
+  if (false) {   // botones magnéticos e inclinación desactivados
     $$('[data-magnet]').forEach(b => {
       b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px,${(e.clientY - r.top - r.height / 2) * .3}px)`; });
       b.addEventListener('mouseleave', () => { b.style.transform = ''; });
@@ -226,7 +226,7 @@
   // -------------------------------------------------------------------------
   const leer = $$('[data-leer]').map(p => ({ p, w: $$('.w', p) }));
   const ligero = matchMedia('(pointer:coarse), (max-width:900px)').matches;   // móvil/tablet: sin paralaje ni lectura palabra a palabra
-  const par = quieto || ligero ? [] : $$('[data-par]');
+  const par = [];   // sin paralaje
   const procesos = $$('[data-proceso]').map(o => ({ o, fill: $('[data-pr-fill]', o), pasos: $$('[data-paso-vis]', o) }));
   const hz = $('[data-hz]'), hzPista = $('[data-hz-pista]'), hzBarra = $('[data-hz-barra]');
   let hzActivo = false;
@@ -409,7 +409,7 @@
   // 16. Pie: la palabra gigante se ilumina donde está el ratón
   // -------------------------------------------------------------------------
   const marca = $('[data-marca]');
-  if (marca && fino) marca.parentElement.addEventListener('mousemove', e => {
+  if (false && marca) marca.parentElement.addEventListener('mousemove', e => {
     const r = marca.getBoundingClientRect();
     marca.style.setProperty('--px', (e.clientX - r.left) + 'px');
     marca.style.setProperty('--py', (e.clientY - r.top) + 'px');

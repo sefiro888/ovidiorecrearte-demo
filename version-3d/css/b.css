@@ -972,3 +972,6 @@ body.con-menu{overflow:hidden}
 .mm.abierto .mmA-pie{opacity:1}
 body.con-menu .hd{background:#160e1c}
 .mm{padding:84px 0 30px}
+
+/* puntero normal: sin cursor propio */
+.cursor{display:none!important}
