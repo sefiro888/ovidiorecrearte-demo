@@ -990,3 +990,6 @@ body{overscroll-behavior-y:none}
 .arriba:hover{background:var(--oro,#e2b24e);color:#160e1c}
 .con-wa .arriba{bottom:150px}
 @media (max-width:900px){.arriba{right:12px;bottom:16px;width:42px;height:42px}.con-wa .arriba{bottom:158px}}
+
+/* el submenú de cada página queda donde está al principio y no acompaña al hacer scroll */
+.subnav{position:relative;top:auto}

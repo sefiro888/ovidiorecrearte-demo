@@ -402,7 +402,7 @@
   // 15. Subnavegación de servicio: marca la sección visible
   // -------------------------------------------------------------------------
   const sub = $('[data-subnav]');
-  if (sub) {
+  if (false && sub) {   // sin seguimiento de sección: el submenú ya no acompaña
     const links = $$('a', sub);
     const os = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
