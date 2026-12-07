@@ -112,6 +112,8 @@
       setTimeout(() => { if (!mm.classList.contains('abierto')) mm.hidden = true; }, 800);
     }
   };
+  $('[data-mm-cerrar]')?.addEventListener('click', () => menu(false));
+  $$('.mmx a', mm).forEach(a => a.addEventListener('click', () => menu(false)));
   burger.addEventListener('click', () => menu(burger.getAttribute('aria-expanded') !== 'true'));
   addEventListener('keydown', e => {
     if (!mm.classList.contains('abierto')) return;
