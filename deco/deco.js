@@ -54,6 +54,7 @@
     'navidad-y-personajes': { hero:{ d:'santa', n:'santa' }, keys:['tree','bell','kings','snow','gift','heart','confetti'], n:['santa','tree','bell','kings','snow','reindeer','camel','poinsettia','gift','heart','confetti'] },
     'empresas-e-inauguraciones': { hero:{ d:'scissors', n:'scissors' }, keys:['ticket','champagne','scissors','confetti','crown','uno','envelope','rosette','kings','rings','balloon','bouquet'], n:['scissors','crown','confetti','arch','uno','rings','gift','cake','kings','bell','bouquet'] },
     'sobre-ovidio': { hero:{ d:'heart', n:'rabbit' }, keys:['book','heart','rosette','watch','wand','rabbit','sun','envelope','butterfly','crystal'], n:['rabbit','book','heart','wand','sun','butterfly','crystal','puppet','rings','palm'] },
+    celebraciones: { hero:{ d:'cake', n:'cake' }, keys:['uno','bouquet','crown','confetti','gift','heart','kings','cupcake','champagne','rings','bubble','tree'], n:['cake','confetti','crown','gift','heart','sun','bouquet','balloon','uno'] },
     contacto: { hero:{ d:'envelope', n:'heart' }, keys:['envelope','bouquet','heart','confetti','ticket','balloon','sun','champagne'], n:['heart','bouquet','gift','confetti','sun','wand','palm','wave','crystal'] }
   };
 
@@ -112,7 +113,7 @@
 
   // versión definitiva: sin presentadoras flotantes por las secciones (pesaban y hacían rebotar el scroll)
   // solo dos por página, fuera de la cabecera: la primera sección y una del medio
-  const ELEGIDAS = new Set([0, Math.max(2, Math.floor(secs.length / 2))]);
+  const ELEGIDAS = new Set([slug === 'index' ? 2 : 0, Math.max(3, Math.floor(secs.length / 2))]);
   secs.forEach((sec, si) => {
     if (!ELEGIDAS.has(si)) return;
     if (getComputedStyle(sec).position === 'static') sec.style.position = 'relative';
@@ -120,7 +121,7 @@
     const id = sec.id, cl = [...sec.classList];
     const text = (id === 'enfoque' && slug !== 'decoracion-con-globos' ? null : BYID[id]) || BYCLS[cl.find(c => BYCLS[c])] || GENERIC[si % GENERIC.length];
     const side = si % 2 === 0 ? 'dl' : 'dr', opp = side === 'dl' ? 'dr' : 'dl';
-    const pres = build('dc-pres', si === 0 ? heroKey : keys[ki++ % keys.length], si === 0 ? 'dr' : 'dl', text, EXTRA.slice(si % 3, si % 3 + 3));
+    const pres = build('dc-pres', si === [...ELEGIDAS][0] ? heroKey : keys[ki++ % keys.length], si === [...ELEGIDAS][0] ? 'dr' : 'dl', text, EXTRA.slice(si % 3, si % 3 + 3));
     sec.prepend(pres.wrap);
     actors.push({ ...pres, sec, kind: 'pres', delay: .1 });
     let comp = null;
