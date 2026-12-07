@@ -889,13 +889,18 @@ body.con-menu{overflow:hidden}
 @keyframes nav-entra{0%{opacity:0;transform:translateY(-14px) scale(.9)}100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.hd-nav > *{animation:none}}
 
-/* ===== Menú móvil: Celebraciones, Ovidio y Contacto como botones con protagonismo ===== */
+/* ===== Menú móvil: Ovidio y Contacto como tarjetas horizontales con una pequeña intro ===== */
+.mm-dest{display:none}
 @media (max-width:900px){
-  .mm-sec{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
-  .mm-sec a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:15px 18px;border-radius:16px;font:600 16.5px var(--f-sans,inherit);color:#fff;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);opacity:0;transform:translateY(16px) scale(.94);transition:opacity .5s,transform .6s cubic-bezier(.34,1.56,.64,1),background .3s}
-  .mm-sec a::after{content:"→";color:var(--oro2);font-weight:500}
-  .mm-sec a:nth-child(3),.mm-sec a:nth-child(4){background:rgba(226,178,78,.14);box-shadow:inset 0 0 0 1px rgba(226,178,78,.5)}
-  .mm.abierto .mm-sec a{opacity:1;transform:none}
-  .mm.abierto .mm-sec a:nth-child(1){transition-delay:.55s}.mm.abierto .mm-sec a:nth-child(2){transition-delay:.65s}.mm.abierto .mm-sec a:nth-child(3){transition-delay:.75s}.mm.abierto .mm-sec a:nth-child(4){transition-delay:.85s}
-  .mm-sec a:active{background:rgba(226,178,78,.3)}
+  .mm-sec{display:flex;flex-wrap:wrap;gap:8px 26px}
+  .mm-sec a.mm-dest{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 100%;margin-top:6px;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);color:#fff;opacity:0;transform:translateX(-24px);transition:opacity .5s,transform .65s cubic-bezier(.34,1.56,.64,1),background .3s}
+  .mm-sec a.mm-dest span{display:grid;gap:2px}
+  .mm-sec a.mm-dest b{font:500 22px var(--f-serif);letter-spacing:-.01em}
+  .mm-sec a.mm-dest small{font-size:13px;font-weight:400;color:rgba(255,255,255,.66)}
+  .mm-sec a.mm-dest i{font-style:normal;font-size:20px;color:var(--oro2);flex:none}
+  .mm-sec a.mm-dest-oro{background:rgba(226,178,78,.14);box-shadow:inset 0 0 0 1px rgba(226,178,78,.5)}
+  .mm.abierto .mm-sec a.mm-dest{opacity:1;transform:none}
+  .mm.abierto .mm-sec a.mm-dest:nth-of-type(3){transition-delay:.8s}
+  .mm.abierto .mm-sec a.mm-dest:nth-of-type(4){transition-delay:.95s}
+  .mm-sec a.mm-dest:active{background:rgba(226,178,78,.3)}
 }

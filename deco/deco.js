@@ -17,7 +17,7 @@
       ghost:'fantasma', heart:'corazon-globo', sun:'sol-gafas', column:'columna-globos', uno:'numero-uno', bubble:'globo-burbuja', arch:'arco-globos',
       bouquet:'ramo-globos', balloon:'globo-morado',
       clubs:'malabares', marionette:'marioneta', cape:'capa', glitter:'purpurina', drum:'tambor', envelope:'sobre', bflower:'flor-globo', pinwheel:'molinillo',
-      rosette:'escarapela', floralarch:'arco-flores', champagne:'copa', cupcake:'cupcake', pinata:'pinata', kite:'cometa', moon:'luna-globo', soap:'pompas',
+      rosette:'escarapela', floralarch:'arco-flores', champagne:'copa', cupcake:'cupcake', pinata:'pinata', kite:'cometa', moon:'luna-globo',
       mask:'antifaz', watch:'reloj', ticket:'entrada', stage:'teatrillo', reel:'globos-largos', paintjar:'pintura' },
     neon: { rocket:'cohete', dice:'dado', scarf:'panuelo', crystal:'bola-cristal', parachute:'paracaidas', bucket:'cubo-pala', popcorn:'palomitas',
       lollipop:'piruleta', baby:'chupete-sonajero', chalice:'caliz', rings:'anillos', uno:'numero-uno', scissors:'tijera-lazo', witch:'bruja',
