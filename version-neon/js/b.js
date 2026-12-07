@@ -58,6 +58,7 @@
   // 2. Cabecera: se esconde al bajar y vuelve al subir
   // -------------------------------------------------------------------------
   const hd = $('[data-hd]'), waF = $('[data-wa-flot]');
+  const tactil = matchMedia('(pointer:coarse)').matches;
   let ultimo = 0, acum = 0;
   let waCerrado = false; try { waCerrado = sessionStorage.getItem('wa-x') === '1'; } catch (e) {}
   $('[data-wa-x]')?.addEventListener('click', () => { waCerrado = true; waF.classList.remove('ver'); try { sessionStorage.setItem('wa-x', '1'); } catch (e) {} });
@@ -68,7 +69,7 @@
     // histéresis: hacen falta 14 px seguidos en una dirección (evita parpadeos con la inercia y el rebote del móvil)
     if (y < 0 || y > document.documentElement.scrollHeight - innerHeight) { ultimo = y; return; }
     acum = (y - ultimo) * acum >= 0 ? acum + (y - ultimo) : (y - ultimo);
-    if (acum > 14 && y > 500 && !abierto) hd.classList.add('oculta');
+    if (!tactil && acum > 14 && y > 500 && !abierto) hd.classList.add('oculta');   // en móvil la barra no se esconde: menos movimiento al hacer scroll
     if (acum < -14 || y < 500) hd.classList.remove('oculta');
     ultimo = y;
     if (waF && !waCerrado) { if (y > 380) { if (waF.hidden) { waF.hidden = false; void waF.offsetWidth; } waF.classList.add('ver'); } else if (y < 120) waF.classList.remove('ver'); }
@@ -239,7 +240,7 @@
   };
   const marco = () => {
     const vh = innerHeight;
-    leer.forEach(({ p, w }) => {
+    if (!ligero) leer.forEach(({ p, w }) => {
       const r = p.getBoundingClientRect();
       const prog = Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .35)));
       const n = Math.round(prog * w.length);
@@ -400,7 +401,9 @@
       if (!e.isIntersecting) return;
       links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
       const on = links.find(a => a.classList.contains('on'));
-      on?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: quieto ? 'auto' : 'smooth' });
+      // solo se desplaza la propia barra de enlaces (scrollIntoView movía también la página y la hacía saltar)
+      const caja = $('.subnav-in', sub);
+      if (on && caja && caja.scrollWidth > caja.clientWidth) caja.scrollTo({ left: on.offsetLeft - (caja.clientWidth - on.offsetWidth) / 2, behavior: quieto ? 'auto' : 'smooth' });
     }), { rootMargin: '-45% 0px -50% 0px' });
     links.forEach(a => { const s = $(a.getAttribute('href')); if (s) os.observe(s); });
   }

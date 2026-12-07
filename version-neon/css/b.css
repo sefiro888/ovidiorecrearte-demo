@@ -975,3 +975,9 @@ body.con-menu .hd{background:#160e1c}
 
 /* puntero normal: sin cursor propio */
 .cursor{display:none!important}
+
+/* rebote del scroll: el fondo que asoma al pasar del borde es el mismo de la web, y no se encadena el gesto */
+html{background:#160e1c;overscroll-behavior-y:none}
+body{overscroll-behavior-y:none}
+.sg-ico{background:none;width:64px;height:64px;border-radius:0}
+.sg-ico .mi-img,.sg-ico .mi{width:60px;height:60px;filter:drop-shadow(0 6px 6px rgba(22,14,28,.25))}
