@@ -852,24 +852,26 @@ body.con-menu{overflow:hidden}
   .hd-burger[aria-expanded=true] span:nth-child(1),.hd-burger[aria-expanded=true] span:nth-child(2){top:20px;right:12px}
 }
 
-/* ===== Ventana flotante de contacto: discreta, aparece al hacer scroll ===== */
+/* ===== Bocadillo de contacto: discreto, aparece al hacer scroll ===== */
 .wa-flot[hidden]{display:none}
-.wa-flot{position:fixed;right:20px;bottom:20px;left:auto;z-index:60;display:block;width:min(318px,calc(100vw - 28px));padding:16px 16px 14px;border-radius:22px;background:rgba(22,14,28,.94);border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 50px -18px rgba(0,0,0,.65);color:#fff;transform:translateY(150%);opacity:0;transition:transform .7s var(--muelle),opacity .4s}
+.wa-flot{position:fixed;right:18px;bottom:22px;left:auto;z-index:60;display:block;width:min(262px,calc(100vw - 36px));padding:12px 14px 12px;border-radius:18px 18px 4px 18px;background:#fff;color:#251b2b;border:0;box-shadow:0 14px 34px -12px rgba(22,14,28,.5),0 2px 6px rgba(22,14,28,.12);transform:translateY(24px) scale(.6);transform-origin:100% 100%;opacity:0;transition:transform .6s cubic-bezier(.34,1.56,.64,1),opacity .3s;backdrop-filter:none;-webkit-backdrop-filter:none}
+.wa-flot::after{content:"";position:absolute;right:0;bottom:-9px;width:18px;height:10px;background:#fff;clip-path:polygon(0 0,100% 0,100% 100%)}
 .wa-flot.ver{transform:none;opacity:1}
-.wa-x{position:absolute;top:8px;right:8px;width:28px;height:28px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:rgba(255,255,255,.7);cursor:pointer}
-.wa-x .i{width:14px;height:14px}
-.wa-msg{margin:0 28px 12px 0;display:grid;gap:2px;font-size:15px;line-height:1.3}
-.wa-msg b{font-family:var(--f-serif);font-weight:500;font-size:17px}
-.wa-msg small{font-size:12.5px;color:rgba(255,255,255,.66)}
+.wa-x{position:absolute;top:-9px;left:-9px;width:22px;height:22px;display:grid;place-items:center;border:0;border-radius:50%;background:#251b2b;color:#fff;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.wa-x .i{width:11px;height:11px}
+.wa-msg{margin:0 0 9px;display:grid;gap:1px;line-height:1.25}
+.wa-msg b{font-family:var(--f-serif);font-weight:500;font-size:15.5px;color:#251b2b}
+.wa-msg small{font-size:12px;color:#6b5e74}
 .wa-onda{display:inline-block;transform-origin:70% 70%;animation:wa-saludo 2.6s ease-in-out 1s infinite}
 @keyframes wa-saludo{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-10deg)}50%{transform:rotate(8deg)}}
-.wa-bt{display:flex;gap:8px;align-items:center}
-.wa-go{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 14px;border-radius:999px;background:#25d366;color:#08331a;font-weight:600;font-size:14px;position:relative}
-.wa-go .i{width:18px;height:18px}
-.wa-go{white-space:nowrap;animation:wa-brillo 2.8s ease-in-out infinite}
-@keyframes wa-brillo{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}50%{box-shadow:0 0 0 8px rgba(37,211,102,0)}}
-.wa-red{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;transition:background .3s,transform .3s}
-.wa-red:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
-.wa-red .i{width:19px;height:19px}
-@media (max-width:900px){.wa-flot{right:10px;bottom:10px;width:calc(100vw - 20px);padding:13px 14px 12px}.wa-flot{backdrop-filter:none}}
+.wa-bt{display:flex;gap:7px;align-items:center}
+.wa-go{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 12px;border-radius:999px;background:#25D366;color:#fff;font-weight:600;font-size:13px;white-space:nowrap;animation:wa-brillo 2.8s ease-in-out infinite}
+.wa-go .i{width:16px;height:16px}
+@keyframes wa-brillo{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.45)}50%{box-shadow:0 0 0 7px rgba(37,211,102,0)}}
+.wa-red{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;color:#fff;transition:transform .3s}
+.wa-red:hover{transform:translateY(-2px) scale(1.06)}
+.wa-red .i{width:17px;height:17px}
+.wa-ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.wa-fb{background:#1877F2}
+@media (max-width:900px){.wa-flot{right:12px;bottom:14px}}
 @media (prefers-reduced-motion:reduce){.wa-onda,.wa-go{animation:none}}
