@@ -981,3 +981,12 @@ html{background:#160e1c;overscroll-behavior-y:none}
 body{overscroll-behavior-y:none}
 .sg-ico{background:none;width:64px;height:64px;border-radius:0}
 .sg-ico .mi-img,.sg-ico .mi{width:60px;height:60px;filter:drop-shadow(0 6px 6px rgba(22,14,28,.25))}
+
+/* botón discreto para volver arriba */
+.arriba{position:fixed;right:18px;bottom:20px;z-index:59;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(226,178,78,.75);background:rgba(22,14,28,.88);color:var(--oro2,#f4d488);display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(14px) scale(.8);transition:opacity .35s,transform .45s cubic-bezier(.34,1.56,.64,1),bottom .45s var(--ease,ease);box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
+.arriba[hidden]{display:none}
+.arriba.ver{opacity:1;transform:none}
+.arriba .i{width:20px;height:20px}
+.arriba:hover{background:var(--oro,#e2b24e);color:#160e1c}
+.con-wa .arriba{bottom:150px}
+@media (max-width:900px){.arriba{right:12px;bottom:16px;width:42px;height:42px}.con-wa .arriba{bottom:158px}}

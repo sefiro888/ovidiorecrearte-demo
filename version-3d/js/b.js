@@ -61,7 +61,7 @@
   const tactil = matchMedia('(pointer:coarse)').matches;
   let ultimo = 0, acum = 0;
   let waCerrado = false; try { waCerrado = sessionStorage.getItem('wa-x') === '1'; } catch (e) {}
-  $('[data-wa-x]')?.addEventListener('click', () => { waCerrado = true; waF.classList.remove('ver'); try { sessionStorage.setItem('wa-x', '1'); } catch (e) {} });
+  $('[data-wa-x]')?.addEventListener('click', () => { waCerrado = true; waF.classList.remove('ver'); document.body.classList.remove('con-wa'); try { sessionStorage.setItem('wa-x', '1'); } catch (e) {} });
   const alScroll = () => {
     const y = scrollY;
     hd.classList.toggle('bajo', y > 40);
@@ -74,7 +74,14 @@
     ultimo = y;
     if (waF && !waCerrado) { if (y > 380) { if (waF.hidden) { waF.hidden = false; void waF.offsetWidth; } waF.classList.add('ver'); } else if (y < 120) waF.classList.remove('ver'); }
   };
-  addEventListener('scroll', alScroll, { passive: true }); alScroll();
+  const arr = $('[data-arriba]');
+  if (arr) arr.addEventListener('click', () => scrollTo({ top: 0, behavior: quieto ? 'auto' : 'smooth' }));
+  const alScroll2 = () => {
+    const ver = scrollY > innerHeight * 1.2;
+    if (arr) { if (ver && arr.hidden) { arr.hidden = false; void arr.offsetWidth; } arr.classList.toggle('ver', ver); }
+    document.body.classList.toggle('con-wa', !!waF && waF.classList.contains('ver'));
+  };
+  addEventListener('scroll', alScroll, { passive: true }); addEventListener('scroll', alScroll2, { passive: true }); alScroll(); alScroll2();
 
   // -------------------------------------------------------------------------
   // 3. Mega menú (hover en escritorio, clic y teclado)
