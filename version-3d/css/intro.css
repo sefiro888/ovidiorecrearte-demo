@@ -1,0 +1,59 @@
+/* ==========================================================================
+   Intro de entrada · "Piensa, crea, vive…" · versión 3D (estudio de celebraciones)
+   Noche berenjena + oro + degradado lila → rosa → naranja del titular.
+   La controla js/intro.js. Forzarla: index.html?intro=si   ·   quitarla: ?intro=no
+   ========================================================================== */
+
+/* Mientras se prepara, tapamos la web para que no se vea un parpadeo */
+html.intro-on,html.intro-on body{overflow:hidden}
+html.intro-on::after{content:"";position:fixed;inset:0;z-index:9998;background:#160e1c}
+html.intro-lista::after{display:none}
+/* Con intro, la cortina de carga de la web no hace falta (la de cambiar de página sigue igual) */
+html.intro-sin-telon .telon:not(.entra):not(.entra-desde){animation:none;clip-path:inset(0 0 100% 0)}
+/* El titular de la portada espera: sube justo cuando termina la intro */
+html.intro-on .hero *,html.intro-on .hero *::before,html.intro-on .hero *::after{animation-play-state:paused!important}
+
+.intro3d{position:fixed;inset:0;z-index:9999;overflow:hidden;contain:strict;-webkit-user-select:none;user-select:none;
+  background:radial-gradient(120% 90% at 70% 10%,#2d1a3a 0%,#1d1226 45%,#160e1c 75%,#0f0913 100%)}
+.intro3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* Auroras de color del logo, muy suaves */
+.i3-aurora{position:absolute;inset:-25%;pointer-events:none;filter:blur(60px);opacity:.55;mix-blend-mode:screen;
+  background:
+    radial-gradient(26% 20% at 26% 30%,rgba(139,69,192,.55),transparent 70%),
+    radial-gradient(22% 18% at 76% 64%,rgba(208,86,155,.35),transparent 70%),
+    radial-gradient(20% 16% at 62% 20%,rgba(248,168,56,.22),transparent 70%),
+    radial-gradient(18% 14% at 30% 78%,rgba(136,192,64,.12),transparent 70%);
+  animation:i3-aurora 10s ease-in-out infinite alternate}
+@keyframes i3-aurora{to{transform:translate(3%,-3%) rotate(8deg) scale(1.08)}}
+/* Grano de película, como el vídeo de la portada */
+.i3-grano{position:absolute;inset:-50%;pointer-events:none;opacity:.09;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:i3-grano .5s steps(4) infinite}
+@keyframes i3-grano{25%{transform:translate(-4%,3%)}50%{transform:translate(3%,-5%)}75%{transform:translate(-2%,-3%)}}
+.i3-vineta{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(8,4,10,.6))}
+
+/* Línea superior: la "pill" de la portada */
+.i3-pill{position:absolute;left:50%;top:clamp(26px,6vh,56px);transform:translate(-50%,-8px);margin:0;display:inline-flex;align-items:center;gap:10px;white-space:nowrap;
+  padding:9px 18px;border-radius:999px;border:1px solid rgba(244,212,136,.28);background:rgba(255,255,255,.04);backdrop-filter:blur(6px);
+  font:600 clamp(10px,1.1vw,12.5px)/1 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#f4d488;
+  opacity:0;animation:i3-baja .9s .35s cubic-bezier(.2,.8,.2,1) forwards}
+.i3-pill i{width:7px;height:7px;border-radius:50%;background:#f4d488;box-shadow:0 0 0 0 rgba(244,212,136,.6);animation:i3-pulso 1.6s infinite}
+@keyframes i3-baja{to{opacity:1;transform:translate(-50%,0)}}
+@keyframes i3-pulso{70%{box-shadow:0 0 0 9px rgba(244,212,136,0)}100%{box-shadow:0 0 0 0 rgba(244,212,136,0)}}
+.i3-pill.fuera{transition:opacity .6s ease;opacity:0!important;animation:none}
+
+/* Frase final bajo el logo */
+.i3-pie{position:absolute;left:0;right:0;margin:0;text-align:center;pointer-events:none;opacity:0;transform:translateY(10px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1);
+  font:italic 400 clamp(17px,2vw,24px)/1.3 "Fraunces",Georgia,serif;color:#f4d488;padding:0 24px}
+.i3-pie.ver{opacity:1;transform:none}
+
+/* Botón para saltar */
+.i3-saltar{position:absolute;right:clamp(14px,3vw,30px);bottom:clamp(14px,3vw,30px);z-index:5;display:inline-flex;align-items:center;gap:9px;
+  padding:11px 18px 11px 20px;border-radius:999px;cursor:pointer;color:#f4d488;background:rgba(22,14,28,.35);border:1px solid rgba(244,212,136,.4);backdrop-filter:blur(8px);
+  font:600 13.5px/1 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.06em;opacity:0;animation:i3-aparece .6s 1s ease forwards;transition:background .25s,color .25s,border-color .25s}
+.i3-saltar:hover{background:linear-gradient(110deg,#d9a441,#f4d488);color:#160e1c;border-color:transparent}
+.i3-saltar svg{width:14px;height:14px}
+@keyframes i3-aparece{to{opacity:1}}
+
+.intro3d.rapido{transition:opacity .4s ease;opacity:0!important}
