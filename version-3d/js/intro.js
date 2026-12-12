@@ -50,15 +50,32 @@
   }
 
   let capa = null, acabada = false, raf = 0;
+
+  // Vídeo del héroe: quieto durante la intro y desde el segundo 0 al abrirse la web
+  let videos = [], videoArrancado = false;
+  function pararVideos() {
+    videos = Array.from(document.querySelectorAll('.hero video'));
+    videos.forEach(v => { v.autoplay = false; v.removeAttribute('autoplay'); v.pause(); try { v.currentTime = 0; } catch (e) {} });
+  }
+  function arrancarVideo() {
+    if (videoArrancado) return; videoArrancado = true;
+    const v = videos.find(x => x.classList.contains('on')) || videos[0];
+    if (v) { try { v.currentTime = 0; } catch (e) {} v.play().catch(() => {}); }
+  }
   const teclas = e => { if (e.key === 'Escape') { e.preventDefault(); terminar(true); } };
   function terminar(rapido) {
     if (acabada) return;
     acabada = true; cancelAnimationFrame(raf);
-    const quitar = () => { if (capa) capa.remove(); html.classList.remove('intro-on', 'intro-lista'); document.removeEventListener('keydown', teclas); };
+    arrancarVideo();
+    const quitar = () => {
+      if (capa) capa.remove(); html.classList.remove('intro-on', 'intro-lista'); document.removeEventListener('keydown', teclas);
+      window.__introFin = true; window.dispatchEvent(new Event('intro-fin'));   // b.js empieza a contar el cambio de vídeos y palabras
+    };
     if (capa && rapido) { capa.classList.add('rapido'); setTimeout(quitar, 420); } else quitar();
   }
 
   async function intro() {
+    pararVideos();
     const n = document.createElement('div');
     n.className = 'intro3d'; n.setAttribute('aria-hidden', 'true');
     n.innerHTML = `<div class="i3-aurora"></div><canvas class="i3-cielo"></canvas><canvas class="i3-magia"></canvas><div class="i3-grano"></div><div class="i3-vineta"></div>
@@ -348,6 +365,7 @@
 
       // 5 · Iris dorado: se abre desde el logo y deja ver la web
       if (t > T.iris) {
+        arrancarVideo();
         const u = easeIO((t - T.iris) / (T.fin - T.iris));
         const r = u * (Math.hypot(Math.max(centro[0], W - centro[0]), Math.max(centro[1], H - centro[1])) + 40);
         const m = `radial-gradient(circle at ${centro[0]}px ${centro[1]}px, transparent ${r}px, #000 ${r + 2}px)`;

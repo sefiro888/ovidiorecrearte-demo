@@ -179,6 +179,8 @@
   // -------------------------------------------------------------------------
   // 7. Héroe: vídeos que se funden y palabras que rotan
   // -------------------------------------------------------------------------
+  // si hay intro de entrada (js/intro.js), los turnos empiezan a contar cuando termina
+  const trasIntro = f => { if (document.documentElement.classList.contains('intro-on') && !window.__introFin) addEventListener('intro-fin', f, { once: true }); else f(); };
   const hv = $$('.hv'), hidx = $$('[data-hero-idx] button');
   if (hv.length > 1) {
     let i = 0, tm;
@@ -190,13 +192,13 @@
       clearTimeout(tm); if (!quieto) tm = setTimeout(() => ir(i + 1), 9000);
     };
     hidx.forEach((b, k) => b.addEventListener('click', () => ir(k)));
-    if (!quieto) tm = setTimeout(() => ir(1), 9000);
+    trasIntro(() => { if (!quieto) tm = setTimeout(() => ir(1), 9000); });
   }
   // Filosofía "Piensa, crea, vive...": se ilumina una palabra cada vez
   const hcw = $$('.hc-w');
   if (hcw.length > 1 && !quieto) {
     let k = 0;
-    setInterval(() => { hcw[k].classList.remove('on'); k = (k + 1) % hcw.length; hcw[k].classList.add('on'); }, 2800);
+    trasIntro(() => setInterval(() => { hcw[k].classList.remove('on'); k = (k + 1) % hcw.length; hcw[k].classList.add('on'); }, 2800));
   }
   const rot = $('[data-rot]');
   if (rot) {
