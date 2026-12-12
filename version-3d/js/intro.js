@@ -9,7 +9,7 @@
      4. Las tres palabras se deshacen y forman el logo, con destello dorado.
      5. Un círculo de luz dorada se abre desde el logo y aparece la web.
 
-   - Sale una vez por sesión del navegador (sessionStorage).
+   - Sale siempre que se abre la portada.
    - No sale a quien tiene activado "reducir movimiento".
    - Forzarla:  ?intro=si      Quitarla:  ?intro=no
    - Revisar un instante concreto (solo pruebas):  ?intro=si&introT=3.5
@@ -21,13 +21,10 @@
   const pedida = params.get('intro');
   const congelar = parseFloat(params.get('introT'));
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let visto = false;
-  try { visto = sessionStorage.getItem('intro3d-vista') === '1'; } catch (e) {}
 
   if (pedida === 'no') return;
   const forzada = pedida !== null;
-  if (!forzada && (quieto || visto)) return;
-  try { sessionStorage.setItem('intro3d-vista', '1'); } catch (e) {}
+  if (!forzada && quieto) return;   // sale siempre, salvo a quien pide "reducir movimiento"
   html.classList.add('intro-on', 'intro-sin-telon');
 
   // Paleta de la versión 3D
